@@ -4,6 +4,10 @@ module.exports = {
   content: [
     "./dist/index.html",
     "./dist/sitio-web-para-escuelas/**/*.html",
+    "./dist/whatsapp-para-institutos/**/*.html",
+    "./dist/institutos/**/*.html",
+    "./dist/inscripciones-online-institutos/**/*.html",
+    "./dist/404.html",
   ],
   darkMode: 'class',
   theme: {

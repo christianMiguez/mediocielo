@@ -244,6 +244,32 @@
     .ms-breadcrumb a {
       color: #959ca9;
     }
+
+    a.ms-card {
+      display: block;
+      color: inherit;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    a.ms-card:hover {
+      transform: translateY(-3px);
+      box-shadow: rgba(22, 126, 165, 0.08) 0 12px 28px;
+    }
+
+    a.ms-card .ms-more {
+      display: inline-block;
+      margin-top: .75rem;
+      font-weight: 700;
+      color: #1c91bb;
+    }
+
+    .ms-chips li a {
+      color: inherit;
+    }
+
+    .ms-chips li a:hover {
+      color: #1c91bb;
+    }
   </style>
 
   <!-- Datos estructurados -->
@@ -571,7 +597,7 @@
             <p class="lead !text-[1.1rem] !mb-8">Escuelas privadas, institutos técnicos, academias y centros de
               formación en Uruguay que reciben consultas por WhatsApp y quieren inscribir más alumnos.</p>
             <ul class="ms-chips">
-              <li>Institutos de enfermería y salud</li>
+              <li><a href="../institutos/enfermeria/">Institutos de enfermería y salud</a></li>
               <li>Formación profesional</li>
               <li>Institutos de idiomas</li>
               <li>Capacitación laboral</li>
@@ -579,6 +605,39 @@
               <li>Academias</li>
               <li>Escuelas privadas</li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOLUCIONES POR NECESIDAD -->
+      <section class="wrapper" id="soluciones">
+        <div class="container pb-16 xl:pb-20 lg:pb-20">
+          <div class="text-center mb-10 max-w-[720px] mx-auto">
+            <span class="ms-eyebrow">Soluciones por necesidad</span>
+            <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold !leading-[1.2] xl:text-[2.2rem] !mb-3">
+              Empezá por lo que más te urge</h2>
+            <p class="lead !text-[1.1rem]">Cada institución llega con un problema distinto. Mirá en detalle cómo
+              resolvemos cada uno.</p>
+          </div>
+          <div class="ms-grid">
+            <a class="ms-card" href="../whatsapp-para-institutos/">
+              <div class="ms-icon"><i aria-hidden="true">&#xed9a;</i></div>
+              <h3>WhatsApp para institutos</h3>
+              <p>Un solo número para todo el equipo, con el historial de cada interesado.</p>
+              <span class="ms-more">Conocé más →</span>
+            </a>
+            <a class="ms-card" href="../inscripciones-online-institutos/">
+              <div class="ms-icon"><i aria-hidden="true">&#xeaec;</i></div>
+              <h3>Inscripciones online</h3>
+              <p>El alumno elige curso y turno desde el celular y queda en tu panel.</p>
+              <span class="ms-more">Conocé más →</span>
+            </a>
+            <a class="ms-card" href="../institutos/enfermeria/">
+              <div class="ms-icon"><i aria-hidden="true">&#xe9ba;</i></div>
+              <h3>Institutos de enfermería</h3>
+              <p>Cursos de salud con requisitos claros, cupos por turno y documentación al día.</p>
+              <span class="ms-more">Conocé más →</span>
+            </a>
           </div>
         </div>
       </section>
