@@ -70,6 +70,7 @@
     }
   </style>
 
+  <!-- TODO: sumar "address" (PostalAddress) al LocalBusiness con la misma dirección del Perfil de Empresa en Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,6 +98,16 @@
         "name": "Medio Cielo Estudio Digital",
         "inLanguage": "es-UY",
         "publisher": { "@id": "https://mediocieloestudio.com/#organization" }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://mediocieloestudio.com/#localbusiness",
+        "name": "Medio Cielo Estudio Digital",
+        "url": "https://mediocieloestudio.com/",
+        "image": "https://mediocieloestudio.com/assets/img/logo-isotype-dark@2x.png",
+        "telephone": "+59892646464",
+        "areaServed": { "@type": "Country", "name": "Uruguay" },
+        "parentOrganization": { "@id": "https://mediocieloestudio.com/#organization" }
       }
     ]
   }
@@ -111,6 +122,7 @@
 
     gtag('config', 'G-L057SJR48G');
   </script>
+  <script src="./assets/js/demo-tracking.js" defer></script>
 </head>
 
 <body class="!bg-[#f0f0f8]">
@@ -167,6 +179,11 @@
                 <li class="nav-item">
                   <a class="nav-link !text-[.85rem] !tracking-[normal] hover:!text-[#1c91bb] after:!text-[#1c91bb]"
                     href="./sitio-web-para-escuelas/">Escuelas</a>
+                </li>
+
+                <li class="nav-item">
+                  <a class="nav-link !text-[.85rem] !tracking-[normal] hover:!text-[#1c91bb] after:!text-[#1c91bb]"
+                    href="./blog/">Blog</a>
                 </li>
 
                 <li class="nav-item dropdown">
@@ -1143,6 +1160,17 @@
     <img class="max-w-full h-auto !relative m-[0_auto]" style="z-index: 2;" src="./assets/img/demos/f1.webp?v=3"
       srcset="./assets/img/demos/f1@2x.webp?v=3 2x" alt="Ejemplos de sitios web realizados por Medio Cielo" width="1111" height="543" loading="lazy" decoding="async">
   </div>
+  <nav class="container !text-center py-10 text-[0.85rem] text-[#60697b]" aria-label="Soluciones para instituciones educativas">
+    <p class="!mb-2 font-bold text-[#343f52]">Soluciones para instituciones educativas</p>
+    <a class="hover:!text-[#1c91bb]" href="./sitio-web-para-escuelas/">Sitio web para escuelas</a> ·
+    <a class="hover:!text-[#1c91bb]" href="./whatsapp-para-institutos/">WhatsApp automático para institutos</a> ·
+    <a class="hover:!text-[#1c91bb]" href="./inscripciones-online-institutos/">Inscripciones online</a> ·
+    <a class="hover:!text-[#1c91bb]" href="./institutos/enfermeria/">Institutos de enfermería</a> ·
+    <a class="hover:!text-[#1c91bb]" href="./institutos/idiomas/">Institutos de idiomas</a> ·
+    <a class="hover:!text-[#1c91bb]" href="./institutos/academias/">Academias</a> ·
+    <a class="hover:!text-[#1c91bb]" href="./institutos/formacion-profesional/">Formación profesional</a> ·
+    <a class="hover:!text-[#1c91bb]" href="./blog/">Blog</a>
+  </nav>
   </section>
   <!-- /section -->
   </div>
