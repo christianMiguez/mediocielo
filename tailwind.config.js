@@ -8,6 +8,8 @@ module.exports = {
     "./dist/institutos/**/*.html",
     "./dist/inscripciones-online-institutos/**/*.html",
     "./dist/404.html",
+    "./dist/blog/**/*.html",
+    "./dist/casos/**/*.html",
   ],
   darkMode: 'class',
   theme: {
