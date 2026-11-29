@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitio web para escuelas e institutos | Mediocielo Schools</title>
+  <meta name="description"
+    content="Sitio web para escuelas, institutos y academias en Uruguay, con gestión de consultas e inscripciones por WhatsApp y seguimiento automático de interesados.">
+  <meta name="author" content="Medio Cielo">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mediocieloestudio.com/sitio-web-para-escuelas/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_UY">
+  <meta property="og:site_name" content="Medio Cielo Estudio Digital">
+  <meta property="og:title" content="Sitio web para escuelas e institutos | Mediocielo Schools">
+  <meta property="og:description"
+    content="Web, WhatsApp y seguimiento automático para que tu institución convierta más consultas en inscripciones.">
+  <meta property="og:url" content="https://mediocieloestudio.com/sitio-web-para-escuelas/">
+  <meta property="og:image" content="https://mediocieloestudio.com/assets/img/photos/devices3@2x.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sitio web para escuelas e institutos | Mediocielo Schools">
+  <meta name="twitter:description"
+    content="Web, WhatsApp y seguimiento automático para que tu institución convierta más consultas en inscripciones.">
+  <meta name="twitter:image" content="https://mediocieloestudio.com/assets/img/photos/devices3@2x.png">
+
+  <link rel="shortcut icon" href="../assets/img/favicon.png">
+  <!-- google fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Manrope:wght@400;500;700&family=Quicksand:wght@300..700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- fonts -->
+  <link rel="stylesheet" type="text/css" href="../assets/fonts/unicons/unicons.css">
+  <link rel="stylesheet" href="../assets/css/plugins.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/css/custom.css">
+  <link rel="stylesheet" href="../assets/css/colors/grape.css">
+  <link rel="preload" href="../assets/css/fonts/space.css" as="style" onload="this.rel='stylesheet'">
+  <style>
+    .mediocielo-logo-title,
+    .mediocielo-logo-subtitle,
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      letter-spacing: -0.03em;
+      word-spacing: -0.05em;
+    }
+
+    .navbar.navbar-light.fixed .btn:not(.btn-expand):not(.btn-gradient) {
+      background: #1c91bb !important;
+      border-color: #1c91bb !important;
+      color: #ffffff !important;
+    }
+
+    @media (max-width: 991.98px) {
+      .navbar-expand-lg .navbar-collapse .dropdown-toggle:after {
+        color: #ffffff !important;
+      }
+    }
+
+    /* --- Landing escuelas --- */
+    .ms-eyebrow {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04rem;
+      color: #747ed1;
+      margin-bottom: .75rem;
+    }
+
+    .ms-card {
+      height: 100%;
+      background: #fff;
+      border-radius: .8rem;
+      padding: 1.75rem;
+      box-shadow: rgba(22, 126, 165, 0.02) 0 2px 1px, rgba(22, 126, 165, 0.02) 0 4px 2px, rgba(22, 126, 165, 0.02) 0 8px 4px, rgba(22, 126, 165, 0.02) 0 16px 8px, rgba(22, 126, 165, 0.03) 0 32px 16px;
+    }
+
+    .ms-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+    }
+
+    .ms-card p {
+      margin-bottom: 0;
+    }
+
+    .ms-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: .8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      background: #e6f4f9;
+      color: #1c91bb;
+    }
+
+    .ms-icon.is-problem {
+      background: #fdeee8;
+      color: #e2626b;
+    }
+
+    .ms-icon i {
+      font-family: Unicons;
+      font-style: normal;
+      line-height: 1;
+    }
+
+    .ms-step-num {
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background: #1c91bb;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .ms-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: center;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ms-chips li {
+      background: #fff;
+      border: 1px solid #e6e8f7;
+      border-radius: 50rem;
+      padding: .5rem 1.1rem;
+      font-weight: 600;
+      color: #343f52;
+    }
+
+    .ms-faq details {
+      background: #fff;
+      border-radius: .8rem;
+      margin-bottom: .75rem;
+      box-shadow: rgba(22, 126, 165, 0.03) 0 4px 12px;
+    }
+
+    .ms-faq summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 1.1rem 3rem 1.1rem 1.4rem;
+      font-weight: 700;
+      color: #343f52;
+      position: relative;
+    }
+
+    .ms-faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ms-faq summary::after {
+      content: '\e92d';
+      font-family: Unicons;
+      position: absolute;
+      right: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #1c91bb;
+      font-size: 1.3rem;
+      transition: transform .2s ease;
+    }
+
+    .ms-faq details[open] summary::after {
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .ms-faq details p {
+      padding: 0 1.4rem 1.2rem;
+      margin: 0;
+    }
+
+    .ms-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .ms-check-list li {
+      position: relative;
+      padding-left: 1.75rem;
+      margin-top: .5rem;
+    }
+
+    .ms-check-list li::before {
+      content: '\e9dd';
+      font-family: Unicons;
+      position: absolute;
+      left: 0;
+      top: .2rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 50%;
+      background: #e6e8f7;
+      color: #747ed1;
+      font-size: .8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ms-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .ms-btn-outline {
+      border: 2px solid #1c91bb;
+      color: #1c91bb;
+      background: transparent;
+      border-radius: 50rem;
+    }
+
+    .ms-btn-outline:hover {
+      background: #1c91bb;
+      color: #fff;
+    }
+
+    .ms-breadcrumb {
+      font-size: .8rem;
+      color: #959ca9;
+      margin-bottom: 1rem;
+    }
+
+    .ms-breadcrumb a {
+      color: #959ca9;
+    }
+  </style>
+
+  <!-- Datos estructurados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mediocieloestudio.com/#organization",
+        "name": "Medio Cielo Estudio Digital",
+        "url": "https://mediocieloestudio.com/",
+        "logo": "https://mediocieloestudio.com/assets/img/logo-isotype-dark@2x.png",
+        "telephone": "+598 92 646 464",
+        "areaServed": "UY"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Mediocielo Schools",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Sitio web, gestión de consultas e inscripciones y chat de WhatsApp con seguimiento automático para escuelas, institutos y academias.",
+        "url": "https://mediocieloestudio.com/sitio-web-para-escuelas/",
+        "provider": { "@id": "https://mediocieloestudio.com/#organization" },
+        "audience": {
+          "@type": "Audience",
+          "audienceType": "Escuelas privadas, institutos técnicos, academias y centros de formación"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://mediocieloestudio.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Sitio web para escuelas", "item": "https://mediocieloestudio.com/sitio-web-para-escuelas/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Necesito tener un sitio web para usar Mediocielo Schools?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Si tu institución no tiene web, la creamos con el catálogo de cursos, turnos y formularios de consulta. Si ya tenés una, podemos trabajar a partir de ella." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Funciona con el WhatsApp que ya usa la institución?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Conectamos el número de la institución a la API oficial de WhatsApp para que todo el equipo atienda las consultas desde un solo chat, con el historial de cada persona." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo es el seguimiento automático?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cuando alguien consulta por un curso y acepta recibir mensajes, el sistema le envía recordatorios por WhatsApp. Si responde o necesita algo, pasa a la lista Necesitan atención para que el equipo lo atienda." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo cargar y editar mis cursos?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Desde el panel administrás cursos, turnos y cupos, y ves en cada turno cuántos lugares están ocupados, cuántos esperan pago o documentación y cuántos quedan libres." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto tarda la implementación?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Depende de la cantidad de cursos y de si ya tenés contenido. Cada implementación es personalizada; en la demo te damos un plazo concreto para tu institución." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuesta?",
+            "acceptedAnswer": { "@type": "Answer", "text": "El precio depende del tamaño de la institución y de lo que necesite. Incluye implementación, mantenimiento y soporte mensual. Pedí una demo y te pasamos una propuesta." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L057SJR48G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-L057SJR48G');
+  </script>
+</head>
+
+<body class="!bg-[#f0f0f8]">
+  <div class="grow shrink-0">
+    <header class="!absolute w-full">
+      <nav class="navbar navbar-expand-lg center-nav transparent navbar-light">
+        <div class="container xl:flex-row lg:flex-row !flex-nowrap items-center">
+          <div class="navbar-brand w-full">
+            <a class='mediocielo-logo' href="../">
+              <img src="../assets/img/logo-isotype-dark.png" srcset="../assets/img/logo-isotype-dark@2x.png 2x"
+                alt="Medio Cielo">
+              <div class="mediocielo-logo-text">
+                <div class="mediocielo-logo-title">mediocielo</div>
+                <div class="mediocielo-logo-subtitle">Estudio Digital</div>
+              </div>
+            </a>
+          </div>
+          <div class="navbar-collapse offcanvas offcanvas-nav offcanvas-start">
+            <div class="offcanvas-header xl:hidden lg:hidden flex items-center justify-between flex-row p-6">
+              <h3 class="text-white xl:text-[1.5rem] !text-[calc(1.275rem_+_0.3vw)] !mb-0">Medio Cielo</h3>
+              <button type="button"
+                class="btn-close btn-close-white mr-[-0.75rem] m-0 p-0 leading-none text-[#343f52] transition-all duration-[0.2s] ease-in-out border-0 motion-reduce:transition-none before:text-[1.05rem] before:content-['\ed3b'] before:w-[1.8rem] before:h-[1.8rem] before:leading-[1.8rem] before:shadow-none before:transition-[background] before:duration-[0.2s] before:ease-in-out before:flex before:justify-center before:items-center before:m-0 before:p-0 before:rounded-[100%] hover:no-underline bg-inherit before:bg-[rgba(255,255,255,.08)] before:font-Unicons hover:before:bg-[rgba(0,0,0,.11)] focus:outline-0"
+                data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body xl:!ml-auto lg:!ml-auto flex  flex-col !h-full">
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link !text-[.85rem] !tracking-[normal] hover:!text-[#1c91bb] after:!text-[#1c91bb]"
+                    href="../">Inicio</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link !text-[.85rem] !tracking-[normal] hover:!text-[#1c91bb] after:!text-[#1c91bb]"
+                    href="../#planes">Planes</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link !text-[.85rem] !tracking-[normal] !text-[#1c91bb]" href="./"
+                    aria-current="page">Escuelas</a>
+                </li>
+              </ul>
+              <!-- /.navbar-nav -->
+              <div class="offcanvas-footer xl:hidden lg:hidden">
+                <div>
+                  <a href="mailto:mediocieloestudioit@gmail.com" class="link-inverse">mediocieloestudioit@gmail.com</a>
+                  <br> +598 092 64 64 64 <br>
+                </div>
+              </div>
+              <!-- /.offcanvas-footer -->
+            </div>
+            <!-- /.offcanvas-body -->
+          </div>
+          <!-- /.navbar-collapse -->
+          <div class="navbar-other w-full flex !ml-auto">
+            <ul class="navbar-nav !flex-row items-center !ml-auto">
+              <li class="nav-item hidden xl:block lg:block md:block">
+                <a href="https://api.whatsapp.com/send?phone=59892646464&text=Hola%2C%20quiero%20una%20demo%20de%20Mediocielo%20Schools%20para%20mi%20instituci%C3%B3n"
+                  class="btn btn-grape text-white !bg-[#1c91bb] border-[#1c91bb] hover:text-white hover:bg-[#1c91bb] hover:border-[#1c91bb] !rounded-[50rem]"
+                  target="_blank" rel="noopener">PEDÍ UNA DEMO</a>
+              </li>
+              <li class="nav-item xl:hidden lg:hidden">
+                <button class="hamburger offcanvas-nav-btn" aria-label="Abrir menú"><span></span></button>
+              </li>
+            </ul>
+          </div>
+          <!-- /.navbar-other -->
+        </div>
+        <!-- /.container -->
+      </nav>
+      <!-- /.navbar -->
+    </header>
+    <!-- /header -->
+
+    <main>
+      <!-- HERO -->
+      <section class="wrapper overflow-hidden" id="inicio">
+        <div class="container pt-32 xl:pt-[11rem] lg:pt-[11rem] md:pt-[11rem] pb-16 !relative">
+          <div class="absolute pointer-events-none" style="top: -12%; left: 50%; transform: translateX(-50%);"><img
+              src="../assets/img/photos/blurry.png" alt=""></div>
+          <div class="flex flex-wrap mx-[-15px] items-center !relative">
+            <div class="xl:w-6/12 lg:w-6/12 w-full flex-[0_0_auto] px-[15px] max-w-full text-center lg:text-left xl:text-left">
+              <nav class="ms-breadcrumb" aria-label="Ruta de navegación"><a href="../">Inicio</a> › Sitio web para
+                escuelas</nav>
+              <span class="ms-eyebrow">Mediocielo Schools · Para escuelas, institutos y academias</span>
+              <h1 class="xl:text-[3rem] text-[calc(1.445rem_+_2.34vw)] font-semibold !leading-[1.15] mb-5">
+                Sitio web para escuelas e institutos que <span class="text-[#1c91bb]">convierte consultas en
+                  inscripciones</span>
+              </h1>
+              <p class="lead !text-[1.2rem] !leading-[1.6] !mb-8">
+                Tu institución ya recibe consultas. Con Mediocielo Schools tenés una web con tus cursos, un solo chat de
+                WhatsApp para todo el equipo y seguimiento automático, para que ningún interesado se pierda en el camino.
+              </p>
+              <div class="flex flex-wrap gap-3 justify-center lg:!justify-start xl:!justify-start">
+                <a href="https://api.whatsapp.com/send?phone=59892646464&text=Hola%2C%20quiero%20una%20demo%20de%20Mediocielo%20Schools%20para%20mi%20instituci%C3%B3n"
+                  class="btn btn-lg btn-grape text-white !bg-[#1c91bb] border-[#1c91bb] hover:text-white hover:bg-[#1c91bb] hover:border-[#1c91bb] !rounded-[50rem]"
+                  target="_blank" rel="noopener">Pedí una demo</a>
+                <a href="#como-funciona" class="btn btn-lg ms-btn-outline">Ver cómo funciona</a>
+              </div>
+            </div>
+            <div class="xl:w-6/12 lg:w-6/12 w-full flex-[0_0_auto] px-[15px] max-w-full mt-12 lg:mt-0 xl:mt-0">
+              <!-- TODO: reemplazar por una captura real del panel de Mediocielo Schools -->
+              <figure class="m-0 p-0">
+                <img class="w-full max-w-full !h-auto" src="../assets/img/photos/devices3.png"
+                  srcset="../assets/img/photos/devices3@2x.png 2x"
+                  alt="Sitio web adaptable a celular hecho por Medio Cielo"
+                  width="600" height="500">
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROBLEMA -->
+      <section class="wrapper !bg-[#ffffff]" id="problema">
+        <div class="container py-16 xl:py-20 lg:py-20">
+          <div class="text-center mb-10 max-w-[720px] mx-auto">
+            <span class="ms-eyebrow">El problema</span>
+            <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold !leading-[1.2] xl:text-[2.2rem] !mb-3">
+              Las consultas llegan. Las inscripciones, no siempre.</h2>
+            <p class="lead !text-[1.1rem]">Muchas instituciones reciben interesados todos los días, pero no tienen
+              una forma ordenada de hacerles seguimiento.</p>
+          </div>
+          <div class="ms-grid">
+            <article class="ms-card">
+              <div class="ms-icon is-problem"><i aria-hidden="true">&#xed9a;</i></div>
+              <h3>Consultas perdidas en WhatsApp</h3>
+              <p>Mensajes repartidos entre celulares, sin saber quién respondió a quién.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon is-problem"><i aria-hidden="true">&#xe9ee;</i></div>
+              <h3>Nadie vuelve a escribir</h3>
+              <p>El interesado pregunta el precio, no contesta y queda en el olvido.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon is-problem"><i aria-hidden="true">&#xeaec;</i></div>
+              <h3>Todo en planillas</h3>
+              <p>Cupos, inscriptos y pagos pendientes en Excel que solo entiende una persona.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon is-problem"><i aria-hidden="true">&#xead0;</i></div>
+              <h3>Sin saber qué funciona</h3>
+              <p>No sabés si tus alumnos llegan por Instagram, Google o un volante.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUE INCLUYE -->
+      <section class="wrapper" id="que-incluye">
+        <div class="container py-16 xl:py-20 lg:py-20">
+          <div class="text-center mb-10 max-w-[720px] mx-auto">
+            <span class="ms-eyebrow">Qué incluye</span>
+            <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold !leading-[1.2] xl:text-[2.2rem] !mb-3">
+              Web, WhatsApp y gestión de inscripciones en un solo lugar</h2>
+            <p class="lead !text-[1.1rem]">No es solo una página web ni un software administrativo: es un sistema
+              pensado para que tu institución consiga más alumnos.</p>
+          </div>
+          <div class="ms-grid">
+            <article class="ms-card">
+              <div class="ms-icon"><i aria-hidden="true">&#xec19;</i></div>
+              <h3>Sitio web con tus cursos</h3>
+              <p>Catálogo de cursos y turnos, una página por curso y optimizado para aparecer en Google.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon"><i aria-hidden="true">&#xeaec;</i></div>
+              <h3>Consultas e inscripción online</h3>
+              <p>Formularios de consulta e inscripción que llegan directo al panel, con el curso y turno elegido.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon"><i aria-hidden="true">&#xed9a;</i></div>
+              <h3>Un chat de WhatsApp para todo el equipo</h3>
+              <p>Todas las conversaciones en un solo lugar, con el historial, notas y acciones de cada persona.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon"><i aria-hidden="true">&#xe9db;</i></div>
+              <h3>Seguimiento automático</h3>
+              <p>El sistema envía recordatorios a quien consulta y te muestra solo a quién tenés que atender.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon"><i aria-hidden="true">&#xed70;</i></div>
+              <h3>Cupos por turno</h3>
+              <p>Cuántos lugares están ocupados, cuántos esperan pago o documentación y cuántos quedan libres.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon"><i aria-hidden="true">&#xe9d3;</i></div>
+              <h3>Informes de conversión</h3>
+              <p>Consultas, inscriptos y conversión por curso y por origen: Instagram, Google, WhatsApp o tus volantes.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon"><i aria-hidden="true">&#xe9ba;</i></div>
+              <h3>Aviso de nuevos turnos</h3>
+              <p>Cuando abrís un turno, avisás por WhatsApp a quienes antes no pudieron anotarse.</p>
+            </article>
+            <article class="ms-card">
+              <div class="ms-icon"><i aria-hidden="true">&#xebdc;</i></div>
+              <h3>Datos de tu institución</h3>
+              <p>Cada institución tiene su propia instalación, con sus cuentas y accesos para el equipo.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section class="wrapper !bg-[#ffffff]" id="como-funciona">
+        <div class="container py-16 xl:py-20 lg:py-20">
+          <div class="text-center mb-10 max-w-[720px] mx-auto">
+            <span class="ms-eyebrow">Cómo funciona</span>
+            <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold !leading-[1.2] xl:text-[2.2rem] !mb-3">
+              De la primera consulta a la inscripción</h2>
+          </div>
+          <ol class="ms-grid list-none p-0">
+            <li class="ms-card">
+              <div class="ms-step-num">1</div>
+              <h3>Te encuentran</h3>
+              <p>El interesado llega a tu web desde Google, redes o un link propio y ve el curso, los turnos y los
+                requisitos.</p>
+            </li>
+            <li class="ms-card">
+              <div class="ms-step-num">2</div>
+              <h3>Consulta</h3>
+              <p>Completa el formulario o escribe por WhatsApp. Queda registrado con su curso, turno y de dónde vino.</p>
+            </li>
+            <li class="ms-card">
+              <div class="ms-step-num">3</div>
+              <h3>Seguimiento</h3>
+              <p>El sistema le escribe si no responde y tu equipo ve en Inicio a quién atender primero.</p>
+            </li>
+            <li class="ms-card">
+              <div class="ms-step-num">4</div>
+              <h3>Se inscribe</h3>
+              <p>Completa la inscripción online y ocupa su lugar en el turno. Vos ves todo en Inscritos e Informes.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PARA QUIEN -->
+      <section class="wrapper" id="para-quien">
+        <div class="container py-16 xl:py-20 lg:py-20 text-center">
+          <div class="max-w-[760px] mx-auto">
+            <span class="ms-eyebrow">Para quién es</span>
+            <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold !leading-[1.2] xl:text-[2.2rem] !mb-3">
+              Pensado para instituciones que venden cursos</h2>
+            <p class="lead !text-[1.1rem] !mb-8">Escuelas privadas, institutos técnicos, academias y centros de
+              formación en Uruguay que reciben consultas por WhatsApp y quieren inscribir más alumnos.</p>
+            <ul class="ms-chips">
+              <li>Institutos de enfermería y salud</li>
+              <li>Formación profesional</li>
+              <li>Institutos de idiomas</li>
+              <li>Capacitación laboral</li>
+              <li>Cursos cortos y diplomaturas</li>
+              <li>Academias</li>
+              <li>Escuelas privadas</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASO REAL -->
+      <section class="wrapper !bg-[#ffffff]" id="caso-humanizar">
+        <div class="container py-16 xl:py-20 lg:py-20">
+          <div class="flex flex-wrap mx-[-15px] items-center">
+            <div class="xl:w-5/12 lg:w-5/12 w-full flex-[0_0_auto] px-[15px] max-w-full mb-8 lg:mb-0 xl:mb-0">
+              <span class="ms-eyebrow">Caso real</span>
+              <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold !leading-[1.2] xl:text-[2.2rem] !mb-3">
+                Ya lo usa Humanizar</h2>
+              <p class="lead !text-[1.1rem] !mb-0">
+                <!-- TODO: enlazar el sitio público de Humanizar cuando esté confirmada la URL -->
+                Humanizar es el primer instituto que gestiona sus consultas e inscripciones con Mediocielo Schools.
+                El producto nace de su trabajo diario y se mejora con lo que el equipo necesita.
+              </p>
+            </div>
+            <div class="xl:w-6/12 lg:w-6/12 w-full flex-[0_0_auto] px-[15px] max-w-full xl:!ml-auto lg:!ml-auto">
+              <div class="ms-card">
+                <h3>Lo que usa Humanizar todos los días</h3>
+                <ul class="ms-check-list">
+                  <li>Sitio web con su catálogo de cursos y turnos</li>
+                  <li>Chat central de WhatsApp para el equipo</li>
+                  <li>Recordatorios automáticos a quien consulta</li>
+                  <li>Tablero de cupos por turno</li>
+                  <li>Informes de consultas, inscriptos y origen</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IMPLEMENTACION -->
+      <section class="wrapper" id="implementacion">
+        <div class="container py-16 xl:py-20 lg:py-20">
+          <div class="ms-card text-center max-w-[860px] mx-auto !p-10">
+            <span class="ms-eyebrow">Implementación</span>
+            <h2 class="text-[calc(1.305rem_+_0.66vw)] font-bold !leading-[1.25] xl:text-[1.8rem] !mb-3">
+              Lo dejamos funcionando por vos</h2>
+            <p class="lead !text-[1.1rem] !mb-0">Cada implementación es personalizada: cargamos tus cursos, conectamos
+              tu WhatsApp y capacitamos a tu equipo. Después seguimos con mantenimiento y soporte mensual.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="wrapper !bg-[#ffffff]" id="preguntas-frecuentes">
+        <div class="container py-16 xl:py-20 lg:py-20">
+          <div class="text-center mb-10">
+            <span class="ms-eyebrow">Preguntas frecuentes</span>
+            <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold !leading-[1.2] xl:text-[2.2rem] !mb-0">
+              Lo que suelen preguntarnos las instituciones</h2>
+          </div>
+          <div class="ms-faq max-w-[820px] mx-auto">
+            <details>
+              <summary>¿Necesito tener un sitio web para usar Mediocielo Schools?</summary>
+              <p>No. Si tu institución no tiene web, la creamos con el catálogo de cursos, turnos y formularios de
+                consulta. Si ya tenés una, podemos trabajar a partir de ella.</p>
+            </details>
+            <details>
+              <summary>¿Funciona con el WhatsApp que ya usa la institución?</summary>
+              <p>Sí. Conectamos el número de la institución a la API oficial de WhatsApp para que todo el equipo
+                atienda las consultas desde un solo chat, con el historial de cada persona.</p>
+            </details>
+            <details>
+              <summary>¿Cómo es el seguimiento automático?</summary>
+              <p>Cuando alguien consulta por un curso y acepta recibir mensajes, el sistema le envía recordatorios por
+                WhatsApp. Si responde o necesita algo, pasa a la lista Necesitan atención para que el equipo lo
+                atienda.</p>
+            </details>
+            <details>
+              <summary>¿Puedo cargar y editar mis cursos?</summary>
+              <p>Sí. Desde el panel administrás cursos, turnos y cupos, y ves en cada turno cuántos lugares están
+                ocupados, cuántos esperan pago o documentación y cuántos quedan libres.</p>
+            </details>
+            <details>
+              <summary>¿Cuánto tarda la implementación?</summary>
+              <p>Depende de la cantidad de cursos y de si ya tenés contenido. Cada implementación es personalizada; en
+                la demo te damos un plazo concreto para tu institución.</p>
+            </details>
+            <details>
+              <summary>¿Cuánto cuesta?</summary>
+              <p>El precio depende del tamaño de la institución y de lo que necesite. Incluye implementación,
+                mantenimiento y soporte mensual. Pedí una demo y te pasamos una propuesta.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="wrapper overflow-hidden">
+        <div class="container !text-center !relative py-20 xl:py-28 lg:py-28">
+          <div class="absolute overflow-hidden pointer-events-none" style="top: -7%; left: 0; right: 0;"><img
+              class="max-w-full h-auto mx-auto" src="../assets/img/photos/blurry.png" alt=""></div>
+          <div class="!relative max-w-[760px] mx-auto">
+            <h2 class="font-semibold !leading-[1.15] xl:text-[3rem] text-[calc(1.445rem_+_2.34vw)] mb-5">
+              Más inscripciones, menos consultas perdidas.</h2>
+            <p class="lead !text-[1.2rem] !leading-[1.6] !mb-8">Te mostramos en una llamada corta cómo funcionaría
+              Mediocielo Schools con los cursos de tu institución.</p>
+            <a href="https://api.whatsapp.com/send?phone=59892646464&text=Hola%2C%20quiero%20una%20demo%20de%20Mediocielo%20Schools%20para%20mi%20instituci%C3%B3n"
+              class="btn btn-lg btn-grape text-white !bg-[#1c91bb] border-[#1c91bb] hover:text-white hover:bg-[#1c91bb] hover:border-[#1c91bb] btn-icon btn-icon-end !rounded-[0.8rem]"
+              target="_blank" rel="noopener">Pedí una demo gratis <i
+                class="uil uil-arrow-up-right ml-[.3rem] before:content-['\e950']"></i></a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- progress wrapper -->
+  <div
+    class="progress-wrap fixed w-[2.3rem] h-[2.3rem] cursor-pointer block shadow-[inset_0_0_0_0.1rem_rgba(128,130,134,0.25)] z-[1010] opacity-0 invisible translate-y-3 transition-all duration-[0.2s] ease-[linear,margin-right] delay-[0s] rounded-[100%] right-6 bottom-6 motion-reduce:transition-none after:absolute after:content-['\e951'] after:text-center after:leading-[2.3rem] after:text-[1.2rem] after:text-[#1c91bb] after:h-[2.3rem] after:w-[2.3rem] after:cursor-pointer after:block after:z-[1] after:transition-all after:duration-[0.2s] after:ease-linear after:left-0 after:top-0 motion-reduce:after:transition-none after:font-Unicons">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+      <path
+        class="fill-none stroke-[#1c91bb] stroke-[4] box-border transition-all duration-[0.2s] ease-linear motion-reduce:transition-none"
+        d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+    </svg>
+  </div>
+
+  <a class="wa-float"
+    href="https://wa.me/59892646464?text=Hola%2C%20quiero%20una%20demo%20de%20Mediocielo%20Schools%20para%20mi%20instituci%C3%B3n"
+    target="_blank" rel="noopener" aria-label="Pedí una demo por WhatsApp">
+    <span class="wa-float-label">¿Charlamos?</span>
+    <span class="wa-float-icon">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M16 31C23.732 31 30 24.732 30 17C30 9.26801 23.732 3 16 3C8.26801 3 2 9.26801 2 17C2 19.5109 2.661 21.8674 3.81847 23.905L2 31L9.31486 29.3038C11.3014 30.3854 13.5789 31 16 31ZM16 28.8462C22.5425 28.8462 27.8462 23.5425 27.8462 17C27.8462 10.4576 22.5425 5.15385 16 5.15385C9.45755 5.15385 4.15385 10.4576 4.15385 17C4.15385 19.5261 4.9445 21.8675 6.29184 23.7902L5.23077 27.7692L9.27993 26.7569C11.1894 28.0746 13.5046 28.8462 16 28.8462Z" fill="#BFC8D0"/>
+        <path d="M28 16C28 22.6274 22.6274 28 16 28C13.4722 28 11.1269 27.2184 9.19266 25.8837L5.09091 26.9091L6.16576 22.8784C4.80092 20.9307 4 18.5589 4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16Z" fill="url(#wa_float_gradient)"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M16 30C23.732 30 30 23.732 30 16C30 8.26801 23.732 2 16 2C8.26801 2 2 8.26801 2 16C2 18.5109 2.661 20.8674 3.81847 22.905L2 30L9.31486 28.3038C11.3014 29.3854 13.5789 30 16 30ZM16 27.8462C22.5425 27.8462 27.8462 22.5425 27.8462 16C27.8462 9.45755 22.5425 4.15385 16 4.15385C9.45755 4.15385 4.15385 9.45755 4.15385 16C4.15385 18.5261 4.9445 20.8675 6.29184 22.7902L5.23077 26.7692L9.27993 25.7569C11.1894 27.0746 13.5046 27.8462 16 27.8462Z" fill="white"/>
+        <path d="M12.5 9.49989C12.1672 8.83131 11.6565 8.8905 11.1407 8.8905C10.2188 8.8905 8.78125 9.99478 8.78125 12.05C8.78125 13.7343 9.52345 15.578 12.0244 18.3361C14.438 20.9979 17.6094 22.3748 20.2422 22.3279C22.875 22.2811 23.4167 20.0154 23.4167 19.2503C23.4167 18.9112 23.2062 18.742 23.0613 18.696C22.1641 18.2654 20.5093 17.4631 20.1328 17.3124C19.7563 17.1617 19.5597 17.3656 19.4375 17.4765C19.0961 17.8018 18.4193 18.7608 18.1875 18.9765C17.9558 19.1922 17.6103 19.083 17.4665 19.0015C16.9374 18.7892 15.5029 18.1511 14.3595 17.0426C12.9453 15.6718 12.8623 15.2001 12.5959 14.7803C12.3828 14.4444 12.5392 14.2384 12.6172 14.1483C12.9219 13.7968 13.3426 13.254 13.5313 12.9843C13.7199 12.7145 13.5702 12.305 13.4803 12.05C13.0938 10.953 12.7663 10.0347 12.5 9.49989Z" fill="white"/>
+        <defs>
+          <linearGradient id="wa_float_gradient" x1="26.5" y1="7" x2="4" y2="28" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#5BD066"/>
+            <stop offset="1" stop-color="#27B43E"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </span>
+  </a>
+  <script src="../assets/js/plugins.js"></script>
+  <script src="../assets/js/theme.js"></script>
+</body>
+
+</html>
