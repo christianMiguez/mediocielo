@@ -2,7 +2,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./dist/**/*.html",
+    "./dist/index.html",
+    "./dist/sitio-web-para-escuelas/**/*.html",
   ],
   darkMode: 'class',
   theme: {

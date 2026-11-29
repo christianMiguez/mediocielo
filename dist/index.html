@@ -4,18 +4,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medio Cielo | Diseño de sitios web y marketing digital en Uruguay</title>
   <meta name="description"
-    content="Somos una agencia web y digital que crea sitios rapidos, atractivos y orientados a resultados para marcas que quieren crecer en linea.">
-  <meta name="keywords"
-    content="agencia web, marketing digital, diseno web, seo, desarrollo, branding, conversion, crecimiento, responsive, estrategia digital">
-  <meta name="author" content="elemis">
-  <title>Medio Cielo - Agencia Web y Marketing Digital</title>
+    content="Estudio digital en Uruguay: diseñamos sitios web modernos, rápidos y optimizados para SEO que convierten visitas en consultas y ventas para tu negocio.">
+  <meta name="author" content="Medio Cielo">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1c91bb">
+  <link rel="canonical" href="https://mediocieloestudio.com/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_UY">
+  <meta property="og:site_name" content="Medio Cielo Estudio Digital">
+  <meta property="og:title" content="Medio Cielo | Diseño de sitios web y marketing digital en Uruguay">
+  <meta property="og:description"
+    content="Sitios web modernos, rápidos y listos para generar clientes. Diseño, desarrollo, SEO e integraciones con WhatsApp y Mercado Pago.">
+  <meta property="og:url" content="https://mediocieloestudio.com/">
+  <meta property="og:image" content="https://mediocieloestudio.com/assets/img/photos/devices3@2x.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Medio Cielo | Diseño de sitios web y marketing digital en Uruguay">
+  <meta name="twitter:description"
+    content="Sitios web modernos, rápidos y listos para generar clientes. Diseño, desarrollo, SEO e integraciones con WhatsApp y Mercado Pago.">
+  <meta name="twitter:image" content="https://mediocieloestudio.com/assets/img/photos/devices3@2x.png">
+
   <link rel="shortcut icon" href="./assets/img/favicon.png">
   <!-- google fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Manrope:wght@400;500;700&family=Quicksand:wght@300..700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Quicksand:wght@400..700&display=swap"
     rel="stylesheet">
   <!-- fonts -->
   <link rel="stylesheet" type="text/css" href="./assets/fonts/unicons/unicons.css">
@@ -23,7 +40,6 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./assets/css/custom.css">
   <link rel="stylesheet" href="./assets/css/colors/grape.css">
-  <link rel="preload" href="./assets/css/fonts/space.css" as="style" onload="this.rel='stylesheet'">
   <style>
     .mediocielo-logo-title,
     .mediocielo-logo-subtitle,
@@ -47,7 +63,44 @@
         color: #ffffff !important;
       }
     }
+
+    /* Evita CLS: el ticker se muestra recién cuando Swiper lo posiciona */
+    #inicio .swiper:not(.swiper-initialized) {
+      visibility: hidden;
+    }
   </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://mediocieloestudio.com/#organization",
+        "name": "Medio Cielo Estudio Digital",
+        "alternateName": "Mediocielo",
+        "url": "https://mediocieloestudio.com/",
+        "logo": "https://mediocieloestudio.com/assets/img/logo-isotype-dark@2x.png",
+        "telephone": "+59892646464",
+        "areaServed": { "@type": "Country", "name": "Uruguay" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+59892646464",
+          "contactType": "customer service",
+          "availableLanguage": "Spanish"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mediocieloestudio.com/#website",
+        "url": "https://mediocieloestudio.com/",
+        "name": "Medio Cielo Estudio Digital",
+        "inLanguage": "es-UY",
+        "publisher": { "@id": "https://mediocieloestudio.com/#organization" }
+      }
+    ]
+  }
+  </script>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L057SJR48G"></script>
@@ -77,7 +130,7 @@
           <div class="navbar-brand w-full">
             <a class='mediocielo-logo' href="./index.html">
               <img src="./assets/img/logo-isotype-dark.png" srcset="./assets/img/logo-isotype-dark@2x.png 2x"
-                alt="image">
+                alt="Medio Cielo Estudio Digital" width="125" height="80">
               <div class="mediocielo-logo-text">
                 <div class="mediocielo-logo-title">mediocielo</div>
                 <div class="mediocielo-logo-subtitle">Estudio Digital</div>
@@ -161,7 +214,7 @@
                   target="_blank">CONTACTO</a>
               </li>
               <li class="nav-item xl:hidden lg:hidden">
-                <button class="hamburger offcanvas-nav-btn"><span></span></button>
+                <button class="hamburger offcanvas-nav-btn" aria-label="Abrir menú"><span></span></button>
               </li>
             </ul>
             <!-- /.navbar-nav -->
@@ -177,22 +230,22 @@
       <div
         class="container pt-32 xl:pt-[12.5rem] lg:pt-[12.5rem] md:pt-[12.5rem] pb-6 xl:pb-12 lg:pb-12 md:pb-12 !text-center !relative">
         <div class="absolute" style="top: -12%; left: 50%; transform: translateX(-50%);" data-cue="fadeIn"><img
-            src="./assets/img/photos/blurry.png" alt="image"></div>
+            src="./assets/img/photos/blurry.webp" alt="" aria-hidden="true" width="1400" decoding="async"></div>
         <div class="flex flex-wrap mx-[-15px] !relative">
           <div class="lg:w-8/12 xl:w-8/12 xxl:w-7/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto !relative">
             <div class="absolute shape grape w-5 hidden xl:block lg:block" style="top: -5%; left: -15%;"
               data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/pie.svg"
-                class="svg-inject icon-svg !w-full !h-full" alt="image"></div>
+                class="svg-inject icon-svg !w-full !h-full" alt=""></div>
             <div class="absolute shape violet !w-[2.5rem] hidden xl:block lg:block" style="bottom: 30%; left: -20%;"
               data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/scribble.svg"
-                class="svg-inject icon-svg !w-full !h-full" alt="image"></div>
+                class="svg-inject icon-svg !w-full !h-full" alt=""></div>
             <div class="absolute shape fuchsia w-6 hidden xl:block lg:block"
               style="top: 0%; right: -25%; transform: rotate(70deg);" data-cue="fadeIn" data-delay="1500"><img
-                src="./assets/img/svg/tri.svg" class="svg-inject icon-svg !w-full !h-full" alt="image"></div>
+                src="./assets/img/svg/tri.svg" class="svg-inject icon-svg !w-full !h-full" alt=""></div>
             <div class="absolute shape yellow w-6 hidden xl:block lg:block" style="bottom: 25%; right: -17%;"
               data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/circle.svg"
-                class="svg-inject icon-svg !w-full !h-full" alt="image"></div>
-            <div data-cues="slideInDown" data-group="page-title">
+                class="svg-inject icon-svg !w-full !h-full" alt=""></div>
+            <div>
               <h1
                 class="xl:text-[3.2rem] text-[calc(1.445rem_+_2.34vw)] font-semibold !leading-[1.15] mb-5 md:mx-10 lg:mx-0 xl:mx-0">
                 Sitios web cool, modernos y listos para <br><span class="rotator-fade text-[#1c91bb] ">generar
@@ -218,65 +271,65 @@
           <div class="swiper-wrapper ticker">
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto1.jpg"
-                  srcset="./assets/img/photos/proyecto1.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto1.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 1" width="500" height="625" decoding="async" />
               </figure>
             </div>
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto2.jpg"
-                  srcset="./assets/img/photos/proyecto2.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto2.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 2" width="500" height="625" decoding="async" />
               </figure>
             </div>
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto3.jpg"
-                  srcset="./assets/img/photos/proyecto3.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto3.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 3" width="500" height="625" decoding="async" />
               </figure>
             </div>
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto4.jpg"
-                  srcset="./assets/img/photos/proyecto4.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto4.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 4" width="500" height="625" decoding="async" />
               </figure>
             </div>
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto5.jpg"
-                  srcset="./assets/img/photos/proyecto5.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto5.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 5" width="500" height="625" decoding="async" loading="lazy" />
               </figure>
             </div>
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto6.jpg"
-                  srcset="./assets/img/photos/proyecto6.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto6.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 6" width="500" height="625" decoding="async" loading="lazy" />
               </figure>
             </div>
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto7.jpg"
-                  srcset="./assets/img/photos/proyecto7.jpg 2x" alt="" />
-              </figure>
-            </div>
-
-            <div class="swiper-slide">
-              <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto8.jpg"
-                  srcset="./assets/img/photos/proyecto8.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto7.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 7" width="500" height="625" decoding="async" loading="lazy" />
               </figure>
             </div>
 
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto9.jpg"
-                  srcset="./assets/img/photos/proyecto9.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto8.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 8" width="500" height="625" decoding="async" loading="lazy" />
               </figure>
             </div>
 
             <div class="swiper-slide">
               <figure>
-                <img class="!rounded-[.8rem]" src="./assets/img/photos/proyecto10.jpg"
-                  srcset="./assets/img/photos/proyecto10.jpg 2x" alt="" />
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto9.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 9" width="500" height="625" decoding="async" loading="lazy" />
+              </figure>
+            </div>
+
+            <div class="swiper-slide">
+              <figure>
+                <img class="!rounded-[.8rem] w-full h-auto" src="./assets/img/photos/proyecto10.webp"
+                  alt="Sitio web diseñado por Medio Cielo, proyecto 10" width="500" height="625" decoding="async" loading="lazy" />
               </figure>
             </div>
           </div>
@@ -299,8 +352,8 @@
 
     <section
       class="wrapper image-wrapper bg-full bg-image bg-overlay bg-overlay-light-600 [background-size:100%] bg-[center_center] bg-no-repeat bg-scroll relative z-0 before:content-[''] before:block before:absolute before:z-[1] before:w-full before:h-full before:left-0 before:top-0 before:bg-[rgba(255,255,255,.6)]"
-      data-image-src="./assets/img/photos/bg23.png"
-      style="background-image: url(&quot;./assets/img/photos/bg23.png&quot;);">
+      data-image-src="./assets/img/photos/bg23.webp"
+      style="background-image: url(&quot;./assets/img/photos/bg23.webp&quot;);">
       <div class="container pt-24 xl:pt-24 lg:pt-24 md:pt-24 pb-9">
         <div id="mobiles" class="flex flex-wrap mx-0 mt-[-50px] items-center text-center lg:text-left xl:text-left">
           <div class="xl:w-6/12 lg:w-6/12 xxl:w-5/12 w-full flex-[0_0_auto] max-w-full !relative mt-[50px]"
@@ -308,17 +361,17 @@
             <img src="./assets/img/svg/doodle1.svg" class="h-9 !absolute hidden xl:block lg:block" data-cue="fadeIn"
               data-delay="3000"
               style="top: -9%; left: -6%; animation-name: fadeIn; animation-duration: 700ms; animation-timing-function: ease; animation-delay: 3000ms; animation-direction: normal; animation-fill-mode: both;"
-              alt="image" data-group="page-title" data-show="true">
+              alt="" data-group="page-title" data-show="true">
             <img src="./assets/img/svg/doodle2.svg" class="!h-[5rem] !absolute hidden xl:block lg:block"
               data-cue="fadeIn" data-delay="3000"
               style="bottom: 9%; right: -22%; animation-name: fadeIn; animation-duration: 700ms; animation-timing-function: ease; animation-delay: 3300ms; animation-direction: normal; animation-fill-mode: both;"
-              alt="image" data-group="page-title" data-show="true">
-            <h1 class="xl:text-[2.5rem] text-[calc(1.375rem_+_1.5vw)] font-semibold !leading-[1.15] mb-4"
+              alt="" data-group="page-title" data-show="true">
+            <h2 class="xl:text-[2.5rem] text-[calc(1.375rem_+_1.5vw)] font-semibold !leading-[1.15] mb-4"
               data-cue="slideInDown" data-group="page-title" data-delay="700" data-show="true"
               style="animation-name: slideInDown; animation-duration: 700ms; animation-timing-function: ease; animation-delay: 1300ms; animation-direction: normal; animation-fill-mode: both;">
               Tu sitio increíble en cualquier dispositivo, <span class="text-gradient gradient-7">en todo
                 momento.</span>
-            </h1>
+            </h2>
             <p class="lead !text-[1.2rem] !leading-[1.5] font-normal mb-7" data-cue="slideInDown"
               data-group="page-title" data-delay="700" data-show="true"
               style="animation-name: slideInDown; animation-duration: 700ms; animation-timing-function: ease; animation-delay: 1600ms; animation-direction: normal; animation-fill-mode: both;">
@@ -348,8 +401,8 @@
             data-cues="slideInDown" data-delay="600" data-disabled="true">
             <figure class="m-0 p-0" data-cue="slideInDown" data-delay="600" data-show="true"
               style="animation-name: slideInDown; animation-duration: 700ms; animation-timing-function: ease; animation-delay: 600ms; animation-direction: normal; animation-fill-mode: both;">
-              <img class="w-full max-w-full !h-auto" src="./assets/img/photos/devices3.png"
-                srcset="./assets/img/photos/devices3@2x.png 2x" alt="image">
+              <img class="w-full max-w-full !h-auto" src="./assets/img/photos/devices3.webp"
+                srcset="./assets/img/photos/devices3@2x.webp 2x" alt="Sitio web responsive en celular, tablet y computadora" width="645" height="735" loading="lazy" decoding="async">
             </figure>
           </div>
           <!-- /column -->
@@ -864,14 +917,14 @@
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi1.png" srcset="./assets/img/demos/fi1@2x.png 2x"
-          alt="image">
+          alt="" width="50" height="50" loading="lazy">
         <h4>Integración<br />Mercado Pago</h4>
       </div>
       <!--/column -->
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi9.png" srcset="./assets/img/demos/fi9@2x.png 2x"
-          alt="image">
+          alt="" width="50" height="50" loading="lazy">
         <h4>Integración<br />WhatsApp</h4>
       </div>
 
@@ -879,42 +932,42 @@
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi3.png" srcset="./assets/img/demos/fi3@2x.png 2x"
-          alt="image">
+          alt="" width="50" height="50" loading="lazy">
         <h4>Gestión<br />de Redes Sociales</h4>
       </div>
       <!--/column -->
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi4.png" srcset="./assets/img/demos/fi4@2x.png 2x"
-          alt="image">
+          alt="" width="57" height="50" loading="lazy">
         <h4>Gráficos<br />de calidad</h4>
       </div>
       <!--/column -->
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi5.png" srcset="./assets/img/demos/fi5@2x.png 2x"
-          alt="image">
+          alt="" width="50" height="50" loading="lazy">
         <h4>Contenido<br />revisado</h4>
       </div>
       <!--/column -->
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi6.png" srcset="./assets/img/demos/fi6@2x.png 2x"
-          alt="image">
+          alt="" width="50" height="50" loading="lazy">
         <h4>Galerías de imágenes</h4>
       </div>
       <!--/column -->
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi7.png" srcset="./assets/img/demos/fi7@2x.png 2x"
-          alt="image">
+          alt="" width="48" height="50" loading="lazy">
         <h4>Email Marketing</h4>
       </div>
       <!--/column -->
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi8.png" srcset="./assets/img/demos/fi8@2x.png 2x"
-          alt="image">
+          alt="" width="45" height="50" loading="lazy">
         <h4>Formulario de contacto</h4>
       </div>
       <!--/column -->
@@ -923,7 +976,7 @@
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi2.png" srcset="./assets/img/demos/fi2@2x.png 2x"
-          alt="image">
+          alt="" width="50" height="50" loading="lazy">
         <h4>Sitios <br> rápidos y seguros</h4>
       </div>
 
@@ -937,7 +990,7 @@
       <div
         class="col xl:w-1/5 lg:w-1/5 md:w-3/12 w-6/12 flex-[0_0_auto] max-w-full px-[15px] xl:px-[20px] lg:px-[20px] md:px-[20px] mt-[50px]">
         <img class="!mb-4 m-[0_auto]" src="./assets/img/demos/fi10.png" srcset="./assets/img/demos/fi10@2x.png 2x"
-          alt="image">
+          alt="" width="54" height="50" loading="lazy">
         <h4>Soporte por WhatsApp / soporte mensual <br></h4>
       </div>
       <!--/column -->
@@ -948,7 +1001,7 @@
         class="xl:w-7/12 lg:w-7/12 w-full flex-[0_0_auto] xl:px-[35px] lg:px-[20px] px-[15px] mt-[50px] max-w-full !relative overflow-hidden">
         <div class="absolute pointer-events-none"
           style="top: 50%; left: 50%; width: 100%; height: auto; transform: translate(-50%,-50%); z-index:0"><img
-            class="w-full max-w-full h-auto" src="./assets/img/photos/blurry.png" alt="image"></div>
+            class="w-full max-w-full h-auto" src="./assets/img/photos/blurry.webp" alt="" aria-hidden="true" width="1400" decoding="async"></div>
         <div id='testimonials'
           class="flex flex-wrap mx-[-15px] xl:mx-[-12.5px] lg:mx-[-12.5px] md:mx-[-12.5px] mt-[-25px]">
           <div
@@ -1060,14 +1113,14 @@
   <!--/.container -->
   <div class="container !text-center !relative overflow-hidden">
     <div class="absolute overflow-hidden pointer-events-none" style="top: -7%; left: 0; right: 0;"><img
-        class="max-w-full h-auto mx-auto" src="./assets/img/photos/blurry.png" alt="image"></div>
+        class="max-w-full h-auto mx-auto" src="./assets/img/photos/blurry.webp" alt="" aria-hidden="true" width="1400" decoding="async"></div>
     <div class="flex flex-wrap mx-[-15px] !relative mb-24 xl:!mb-36 lg:!mb-36 md:!mb-36">
       <div class="lg:w-10/12 xl:w-9/12 xxl:w-7/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto">
         <div>
           <img class="m-[0_auto]" src="./assets/img/demos/icon-grape.png"
-            srcset="./assets/img/demos/icon-grape@2x.png 2x" alt="image" width="90">
-          <h1 class="font-semibold !leading-[1.15] xl:text-[3.2rem] text-[calc(1.445rem_+_2.34vw)] mt-5 mb-5">
-            Soluciones digitales. <br />Crecé sin complicarte.</h1>
+            srcset="./assets/img/demos/icon-grape@2x.png 2x" alt="" width="90" height="108" loading="lazy">
+          <h2 class="font-semibold !leading-[1.15] xl:text-[3.2rem] text-[calc(1.445rem_+_2.34vw)] mt-5 mb-5">
+            Soluciones digitales. <br />Crecé sin complicarte.</h2>
           <p class="lead !text-[1.2rem] !leading-[1.6] !mb-8 lg:!px-14 xl:!px-[4.5rem] xxl:!px-10">Tu negocio ya
             tiene valor. Nosotros ayudamos a que se note con una web clara, moderna y pensada para convertir
             visitas en consultas.</p>
@@ -1087,8 +1140,8 @@
   </div>
   <!-- /.container -->
   <div class="container !text-center">
-    <img class="max-w-full h-auto !relative m-[0_auto]" style="z-index: 2;" src="./assets/img/demos/f1.png?v=2"
-      srcset="./assets/img/demos/f1@2x.png?v=2 2x" alt="image">
+    <img class="max-w-full h-auto !relative m-[0_auto]" style="z-index: 2;" src="./assets/img/demos/f1.webp?v=3"
+      srcset="./assets/img/demos/f1@2x.webp?v=3 2x" alt="Ejemplos de sitios web realizados por Medio Cielo" width="1111" height="543" loading="lazy" decoding="async">
   </div>
   </section>
   <!-- /section -->
@@ -1102,10 +1155,11 @@
         d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
     </svg>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
 
   <script>
+  document.addEventListener('DOMContentLoaded', function () {
     function easeOutCubic(t) {
       return 1 - Math.pow(1 - t, 3);
     }
@@ -1267,6 +1321,7 @@
         );
       });
     }
+  });
   </script>
   <a class="wa-float"
     href="https://wa.me/59892646464?text=Hola%20Me%20contacto%20desde%20el%20sitio%20web%20y%20quiero%20saber%20mas%20"
