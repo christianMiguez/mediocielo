@@ -33,10 +33,35 @@
   color: var(--bs-primary, #004c8c);
 }
 
+/* Header fijo al hacer scroll: logo más compacto para que respire */
+.navbar.fixed .navbar-brand img {
+  width: 80px;
+}
+
+.navbar.fixed .mediocielo-logo-title {
+  font-size: 26px;
+}
+
+.navbar.fixed .mediocielo-logo-subtitle {
+  font-size: 14px;
+}
+
 @media (max-width: 768px) {
 
   .navbar-brand img {
     width: 90px;
+  }
+
+  .navbar.fixed .navbar-brand img {
+    width: 64px;
+  }
+
+  .navbar.fixed .mediocielo-logo-title {
+    font-size: 20px;
+  }
+
+  .navbar.fixed .mediocielo-logo-subtitle {
+    font-size: 12px;
   }
 
   .mediocielo-logo-title {
