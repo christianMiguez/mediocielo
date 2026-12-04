@@ -116,6 +116,23 @@
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L057SJR48G"></script>
   <script>
+    // Stickers impresos con ?utm=sticker_uy (sin utm_source). Antes de que GA4
+    // lea la URL, la reescribimos a utm_source/utm_medium/utm_campaign.
+    (function () {
+      try {
+        var url = new URL(window.location.href);
+        var p = url.searchParams;
+        var legacy = p.get('utm');
+        if (legacy && !p.get('utm_source')) {
+          p.delete('utm');
+          p.set('utm_source', legacy);
+          if (!p.get('utm_medium')) p.set('utm_medium', 'sticker');
+          if (!p.get('utm_campaign')) p.set('utm_campaign', legacy);
+          window.history.replaceState(null, '', url.pathname + '?' + p.toString() + url.hash);
+        }
+      } catch (e) {}
+    })();
+
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
