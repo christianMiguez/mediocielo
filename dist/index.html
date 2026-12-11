@@ -34,7 +34,6 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Quicksand:wght@400..700&display=swap"
     rel="stylesheet">
-  <link rel="preload" as="image" href="./assets/img/photos/christian-hero.webp" type="image/webp">
   <!-- fonts -->
   <link rel="stylesheet" type="text/css" href="./assets/fonts/unicons/unicons.css">
   <link rel="stylesheet" href="./assets/css/plugins.css">
@@ -252,23 +251,24 @@
     <!-- /header -->
     <section class="wrapper overflow-hidden mt-8 lg:mt-0 xl:mt-0" id="inicio">
       <div
-        class="container hero-container pt-32 pb-6 !text-center !relative">
+        class="container pt-32 xl:pt-[12.5rem] lg:pt-[12.5rem] md:pt-[12.5rem] pb-6 xl:pb-12 lg:pb-12 md:pb-12 !text-center !relative">
         <div class="absolute" style="top: -12%; left: 50%; transform: translateX(-50%);" data-cue="fadeIn"><img
             src="./assets/img/photos/blurry.webp" alt="" aria-hidden="true" width="1400" decoding="async"></div>
-        <div class="flex flex-wrap items-center mx-[-15px] !relative">
-          <div class="absolute shape grape w-5 hidden xl:block lg:block" style="top: -4%; left: -3%;"
-            data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/pie.svg"
-              class="svg-inject icon-svg !w-full !h-full" alt=""></div>
-          <div class="absolute shape violet !w-[2.5rem] hidden xl:block lg:block" style="bottom: 2%; left: -3.2%;"
-            data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/scribble.svg"
-              class="svg-inject icon-svg !w-full !h-full" alt=""></div>
-          <div class="absolute shape fuchsia w-6 hidden xl:block lg:block"
-            style="top: 4%; right: -1%; transform: rotate(70deg);" data-cue="fadeIn" data-delay="1500"><img
-              src="./assets/img/svg/tri.svg" class="svg-inject icon-svg !w-full !h-full" alt=""></div>
-          <div class="absolute shape yellow w-6 hidden xl:block lg:block" style="bottom: 6%; right: -1%;"
-            data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/circle.svg"
-              class="svg-inject icon-svg !w-full !h-full" alt=""></div>
-          <div class="hero-copy lg:w-7/12 xl:w-7/12 w-full flex-[0_0_auto] px-[15px] max-w-full !relative">
+        <div class="flex flex-wrap mx-[-15px] !relative">
+          <div class="lg:w-8/12 xl:w-8/12 xxl:w-7/12 w-full flex-[0_0_auto] px-[15px] max-w-full !mx-auto !relative">
+            <div class="absolute shape grape w-5 hidden xl:block lg:block" style="top: -5%; left: -15%;"
+              data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/pie.svg"
+                class="svg-inject icon-svg !w-full !h-full" alt=""></div>
+            <div class="absolute shape violet !w-[2.5rem] hidden xl:block lg:block" style="bottom: 30%; left: -20%;"
+              data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/scribble.svg"
+                class="svg-inject icon-svg !w-full !h-full" alt=""></div>
+            <div class="absolute shape fuchsia w-6 hidden xl:block lg:block"
+              style="top: 0%; right: -25%; transform: rotate(70deg);" data-cue="fadeIn" data-delay="1500"><img
+                src="./assets/img/svg/tri.svg" class="svg-inject icon-svg !w-full !h-full" alt=""></div>
+            <div class="absolute shape yellow w-6 hidden xl:block lg:block" style="bottom: 25%; right: -17%;"
+              data-cue="fadeIn" data-delay="1500"><img src="./assets/img/svg/circle.svg"
+                class="svg-inject icon-svg !w-full !h-full" alt=""></div>
+            <div>
               <h1
                 class="xl:text-[3.2rem] text-[calc(1.445rem_+_2.34vw)] font-semibold !leading-[1.15] mb-5 md:mx-10 lg:mx-0 xl:mx-0">
                 Sitios web cool, modernos y listos para <br><span class="rotator-fade text-[#1c91bb] ">generar
@@ -278,29 +278,8 @@
               <p class="lead !text-[1.2rem] !leading-[1.6] !mb-8">Creamos webs para negocios, profesionales y
                 emprendimientos que necesitan verse mejor, recibir consultas y vender con una presencia online
                 profesional.</p>
-          </div>
-          <!-- /column -->
-          <div class="lg:w-5/12 xl:w-5/12 w-full flex-[0_0_auto] px-[15px] max-w-full !relative">
-            <svg class="hero-portrait" viewBox="20 40 870 790" width="870" height="790" role="img"
-              aria-label="Christian, de Medio Cielo, sonriendo con una remera polo blanca">
-              <defs>
-                <linearGradient id="hero-portrait-fill" x1="0.1" y1="0.1" x2="0.9" y2="0.95">
-                  <stop offset="0" stop-color="#8fd3fb"></stop>
-                  <stop offset="0.5" stop-color="#a9a4f7"></stop>
-                  <stop offset="1" stop-color="#e79bee"></stop>
-                </linearGradient>
-                <path id="hero-portrait-blob"
-                  d="M560 110C740 90 880 260 880 440C880 600 850 740 700 775C560 805 420 800 260 825C110 850 20 770 30 640C40 480 160 380 240 270C310 170 420 125 560 110Z"></path>
-                <!-- Abierto arriba: la cabeza asoma por fuera de la forma -->
-                <clipPath id="hero-portrait-clip">
-                  <rect x="0" y="0" width="900" height="470"></rect>
-                  <use href="#hero-portrait-blob"></use>
-                </clipPath>
-              </defs>
-              <use href="#hero-portrait-blob" fill="url(#hero-portrait-fill)"></use>
-              <image href="./assets/img/photos/christian-hero.webp" x="35" y="0" width="850" height="850"
-                clip-path="url(#hero-portrait-clip)"></image>
-            </svg>
+            </div>
+
           </div>
           <!-- /column -->
         </div>

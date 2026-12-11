@@ -214,33 +214,3 @@
   .wa-float-icon svg,
   .wa-float-icon::before { animation: none; }
 }
-
-/* Hero de la home: texto + retrato */
-#inicio .hero-portrait {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  height: auto;
-  margin: 0 auto;
-}
-
-@media (min-width: 768px) {
-  #inicio .hero-container {
-    padding-top: 11rem;
-    padding-bottom: 2.5rem;
-  }
-}
-
-@media (min-width: 992px) {
-  #inicio .hero-container {
-    padding-top: 9rem;
-  }
-
-  #inicio .hero-copy {
-    text-align: left;
-  }
-
-  #inicio .hero-portrait {
-    max-width: 560px;
-  }
-}
