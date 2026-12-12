@@ -10,6 +10,7 @@ module.exports = {
     "./dist/404.html",
     "./dist/blog/**/*.html",
     "./dist/casos/**/*.html",
+    "./dist/politica-de-privacidad/**/*.html",
   ],
   darkMode: 'class',
   theme: {

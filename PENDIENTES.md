@@ -21,6 +21,7 @@ Estas frases están online. Si alguna no es exacta, hay que corregir el texto.
 - [ ] **Academias**: un dato real de una academia cliente (consultas en temporada alta, tiempo de respuesta), si existe.
 - [ ] **Formación profesional**: caso o testimonio de un centro cliente, o un dato de interesados reactivados con la alerta de nueva edición.
 - [ ] **Hub** (`/sitio-web-para-escuelas/`): enlazar el sitio público de Humanizar cuando la URL esté confirmada.
+- [ ] **Hub**: completar apellido y años de experiencia en la tarjeta de Christian junto al formulario de demo (hoy dicen `[Apellido]` y `[X] años`).
 
 ## 3. Caso Humanizar (`/casos/humanizar/`)
 La página existe con `noindex`, está fuera del sitemap y **no tiene enlaces desde el sitio** (saqué el botón "Leer el caso" del hub y de enfermería). Para publicarla:
@@ -64,3 +65,13 @@ El plan pide que cada artículo tenga un dato, un ejemplo o una experiencia tuya
 - [ ] Prospección: en los correos en frío, enlazar a la página del nicho del destinatario, no a la home.
 - [ ] Plantillas descargables ("10 respuestas de WhatsApp para institutos") como imán de prospectos.
 - [ ] Semana 12: revisar Search Console y decidir qué páginas reforzar y qué nicho priorizar.
+
+## 8. Landing de Google Ads (`/sitio-web-para-escuelas/`) — antes de publicar
+- [ ] **Formulario**: en Vercel > Settings > Environment Variables cargar `RESEND_API_KEY`, `LEAD_FROM_EMAIL` (remitente en un dominio verificado en Resend) y `LEAD_TO_EMAIL` (casilla que recibe las solicitudes). Sin ellas el formulario muestra un error y ofrece WhatsApp; nunca simula éxito.
+- [ ] **Preview de Vercel**: enviar una solicitud real y confirmar que llega el email y que se abre `/sitio-web-para-escuelas/gracias/`. Confirmar que `/api/demo-request` responde con `trailingSlash: true` (Root Directory del proyecto = `dist`).
+- [ ] **Google Ads**: completar `adsId`, `adsLeadLabel` y `adsWhatsappLabel` al principio de `dist/assets/js/escuelas-landing.js`. Usar una sola vía por conversión (etiqueta de Ads **o** evento importado desde GA4).
+- [ ] **GA4**: marcar `generate_lead` como evento clave (principal) y `whatsapp_click` (secundario). En esta landing `whatsapp_click` reemplaza a `click_demo`.
+- [ ] **GA4 > Flujos de datos > Medición mejorada**: desactivar "Interacciones con formularios"; si no, GA4 manda su propio `form_start`/`form_submit` y se duplican.
+- [ ] **GTM** (opcional): si se usa, completar `gtmId` en el mismo archivo y configurar GA4 y Ads dentro de GTM con los eventos del dataLayer.
+- [ ] **Política de privacidad** (`/politica-de-privacidad/`): revisar con asesoría legal, completar razón social y RUT si corresponde e inscribir la base de datos ante la URCDP.
+- [ ] **PageSpeed Insights** en mobile después de publicar (LCP < 2,5 s, CLS < 0,1).
