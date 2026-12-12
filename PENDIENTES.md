@@ -21,7 +21,7 @@ Estas frases están online. Si alguna no es exacta, hay que corregir el texto.
 - [ ] **Academias**: un dato real de una academia cliente (consultas en temporada alta, tiempo de respuesta), si existe.
 - [ ] **Formación profesional**: caso o testimonio de un centro cliente, o un dato de interesados reactivados con la alerta de nueva edición.
 - [ ] **Hub** (`/sitio-web-para-escuelas/`): enlazar el sitio público de Humanizar cuando la URL esté confirmada.
-- [ ] **Hub**: completar apellido y años de experiencia en la tarjeta de Christian junto al formulario de demo (hoy dicen `[Apellido]` y `[X] años`).
+- [x] **Hub**: completar apellido y años de experiencia en la tarjeta de Christian junto al formulario de demo.
 
 ## 3. Caso Humanizar (`/casos/humanizar/`)
 La página existe con `noindex`, está fuera del sitemap y **no tiene enlaces desde el sitio** (saqué el botón "Leer el caso" del hub y de enfermería). Para publicarla:
