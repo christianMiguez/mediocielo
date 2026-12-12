@@ -1,5 +1,5 @@
 /*
- * POST /api/demo-request
+ * POST /api/demo-request/  (con barra final: el sitio usa trailingSlash: true)
  * Recibe las solicitudes de demo de /sitio-web-para-escuelas/ y las envía por email con Resend.
  *
  * Variables de entorno (Vercel > Project > Settings > Environment Variables):
