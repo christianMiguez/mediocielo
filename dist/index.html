@@ -133,6 +133,16 @@
       outline-offset: 3px;
     }
 
+    /* Sobre fondo blanco la tarjeta usa el lavanda de la marca */
+    .mc-about--on-white {
+      margin-bottom: 4rem;
+    }
+
+    .mc-about--on-white .mc-about-card {
+      background: #f0f0f8;
+      box-shadow: none;
+    }
+
     @media (max-width: 575.98px) {
       .mc-about-card {
         flex-direction: column;
@@ -541,6 +551,24 @@
 
         <div class="flex flex-wrap mx-[-15px]">
           <div class="xl:w-11/12 flex-[0_0_auto] px-[15px] max-w-full !mx-auto">
+            <!-- QUIÉN ESTÁ DETRÁS -->
+            <div class="mc-about mc-about--on-white" id="quien-esta-detras">
+              <span class="mc-about-eyebrow">Quién está detrás</span>
+              <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold leading-[1.2] xl:text-[2.2rem] !mb-0">Hola, soy Christian</h2>
+              <div class="mc-about-card">
+                <img src="./assets/img/photos/christian-demo.webp" srcset="./assets/img/photos/christian-demo@2x.webp 2x"
+                  alt="Christian Miguez, fundador de Medio Cielo Estudio" width="80" height="80" loading="lazy" decoding="async">
+                <div>
+                  <p class="mc-about-name">Christian Miguez</p>
+                  <p class="mc-about-role">Fundador de Medio Cielo Estudio · 15 años desarrollando webs y sistemas</p>
+                  <p class="mc-about-text">Trabajo directo con cada cliente: el que te responde es el mismo que hace tu web.</p>
+                  <a class="mc-about-link"
+                    href="https://api.whatsapp.com/send?phone=59892646464&text=Hola%20Christian%2C%20me%20contacto%20desde%20el%20sitio%20web"
+                    target="_blank" rel="noopener">Escribime por WhatsApp →</a>
+                </div>
+              </div>
+            </div>
+
             <!-- INCLUIDO / EXTRAS -->
             <div>
               <div class="text-center mb-8">
@@ -1071,24 +1099,6 @@
     <!--/.row -->
   </div>
   <!--/.container -->
-  <!-- QUIÉN ESTÁ DETRÁS -->
-  <div class="mc-about" id="quien-esta-detras">
-    <span class="mc-about-eyebrow">Quién está detrás</span>
-    <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold leading-[1.2] xl:text-[2.2rem] !mb-0">Hola, soy Christian</h2>
-    <div class="mc-about-card">
-      <img src="./assets/img/photos/christian-demo.webp" srcset="./assets/img/photos/christian-demo@2x.webp 2x"
-        alt="Christian Miguez, fundador de Medio Cielo Estudio" width="80" height="80" loading="lazy" decoding="async">
-      <div>
-        <p class="mc-about-name">Christian Miguez</p>
-        <p class="mc-about-role">Fundador de Medio Cielo Estudio · 15 años desarrollando webs y sistemas</p>
-        <p class="mc-about-text">Trabajo directo con cada cliente: el que te responde es el mismo que hace tu web.</p>
-        <a class="mc-about-link"
-          href="https://api.whatsapp.com/send?phone=59892646464&text=Hola%20Christian%2C%20me%20contacto%20desde%20el%20sitio%20web"
-          target="_blank" rel="noopener">Escribime por WhatsApp →</a>
-      </div>
-    </div>
-  </div>
-
   <div class="container !text-center !relative overflow-hidden">
     <div class="absolute overflow-hidden pointer-events-none" style="top: -7%; left: 0; right: 0;"><img
         class="max-w-full h-auto mx-auto" src="./assets/img/photos/blurry.webp" alt="" aria-hidden="true" width="1400" decoding="async"></div>
