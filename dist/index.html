@@ -64,6 +64,84 @@
       }
     }
 
+    /* Quién está detrás */
+    .mc-about {
+      max-width: 46rem;
+      margin: 0 auto 5rem;
+      padding: 0 15px;
+      text-align: center;
+    }
+
+    .mc-about-eyebrow {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04rem;
+      color: #5b65bd;
+      margin-bottom: .75rem;
+    }
+
+    .mc-about-card {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      text-align: left;
+      background: #fff;
+      border-radius: .8rem;
+      padding: 2rem;
+      margin-top: 1.5rem;
+      box-shadow: rgba(22, 126, 165, 0.03) 0 4px 12px, rgba(22, 126, 165, 0.05) 0 24px 48px;
+    }
+
+    .mc-about-card img {
+      flex: 0 0 auto;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .mc-about-card p { margin: 0; }
+
+    .mc-about-name {
+      font-weight: 700;
+      color: #343f52;
+      font-size: 1rem;
+    }
+
+    .mc-about-role {
+      color: #60697b;
+      font-size: .8rem;
+      margin-bottom: .75rem !important;
+    }
+
+    .mc-about-text {
+      font-size: .9rem;
+      color: #4b5563;
+    }
+
+    .mc-about-link {
+      display: inline-block;
+      margin-top: .9rem;
+      font-weight: 700;
+      color: #1c91bb;
+    }
+
+    .mc-about-link:focus-visible {
+      outline: 3px solid #747ed1;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 575.98px) {
+      .mc-about-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.5rem 1.25rem;
+      }
+    }
+
     /* Evita CLS: el ticker se muestra recién cuando Swiper lo posiciona */
     #inicio .swiper:not(.swiper-initialized) {
       visibility: hidden;
@@ -993,6 +1071,24 @@
     <!--/.row -->
   </div>
   <!--/.container -->
+  <!-- QUIÉN ESTÁ DETRÁS -->
+  <div class="mc-about" id="quien-esta-detras">
+    <span class="mc-about-eyebrow">Quién está detrás</span>
+    <h2 class="text-[calc(1.345rem_+_1.14vw)] font-bold leading-[1.2] xl:text-[2.2rem] !mb-0">Hola, soy Christian</h2>
+    <div class="mc-about-card">
+      <img src="./assets/img/photos/christian-demo.webp" srcset="./assets/img/photos/christian-demo@2x.webp 2x"
+        alt="Christian Miguez, fundador de Medio Cielo Estudio" width="80" height="80" loading="lazy" decoding="async">
+      <div>
+        <p class="mc-about-name">Christian Miguez</p>
+        <p class="mc-about-role">Fundador de Medio Cielo Estudio · 15 años desarrollando webs y sistemas</p>
+        <p class="mc-about-text">Trabajo directo con cada cliente: el que te responde es el mismo que hace tu web.</p>
+        <a class="mc-about-link"
+          href="https://api.whatsapp.com/send?phone=59892646464&text=Hola%20Christian%2C%20me%20contacto%20desde%20el%20sitio%20web"
+          target="_blank" rel="noopener">Escribime por WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+
   <div class="container !text-center !relative overflow-hidden">
     <div class="absolute overflow-hidden pointer-events-none" style="top: -7%; left: 0; right: 0;"><img
         class="max-w-full h-auto mx-auto" src="./assets/img/photos/blurry.webp" alt="" aria-hidden="true" width="1400" decoding="async"></div>
