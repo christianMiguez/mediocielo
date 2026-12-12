@@ -73,5 +73,5 @@ El plan pide que cada artículo tenga un dato, un ejemplo o una experiencia tuya
 - [ ] **GA4**: marcar `generate_lead` como evento clave (principal) y `whatsapp_click` (secundario). En esta landing `whatsapp_click` reemplaza a `click_demo`.
 - [ ] **GA4 > Flujos de datos > Medición mejorada**: desactivar "Interacciones con formularios"; si no, GA4 manda su propio `form_start`/`form_submit` y se duplican.
 - [ ] **GTM** (opcional): si se usa, completar `gtmId` en el mismo archivo y configurar GA4 y Ads dentro de GTM con los eventos del dataLayer.
-- [ ] **Política de privacidad** (`/politica-de-privacidad/`): revisar con asesoría legal, completar razón social y RUT si corresponde e inscribir la base de datos ante la URCDP.
+- [ ] **Política de privacidad** (`/politica-de-privacidad/`): revisar con asesoría legal e inscribir la base de datos ante la URCDP (razón social y RUT ya cargados).
 - [ ] **PageSpeed Insights** en mobile después de publicar (LCP < 2,5 s, CLS < 0,1).
