@@ -171,14 +171,15 @@
       position: absolute;
       top: 0;
       left: 0;
-      width: 300px;
+      width: 120px;
       max-width: none;
       height: auto;
+      overflow: visible;
       will-change: transform;
     }
 
     @media (max-width: 575.98px) {
-      .mc-nave-svg { width: 160px; }
+      .mc-nave-svg { width: 64px; }
     }
   </style>
 
@@ -1304,17 +1305,17 @@
         d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
     </svg>
   </div>
-  <!-- Nave: platillo a la derecha (40 % del ancho) y estela a la izquierda -->
+  <!-- Nave: el centro del platillo es el punto 0,0; la estela sale hacia la izquierda y desborda el SVG -->
   <div class="mc-nave" aria-hidden="true">
-    <svg class="mc-nave-svg" viewBox="0 0 300 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="mc-nave-svg" viewBox="-60 -60 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="mc-nave-estela" x1="0" y1="65" x2="240" y2="65" gradientUnits="userSpaceOnUse">
+        <linearGradient id="mc-nave-estela" x1="-240" y1="0" x2="0" y2="0" gradientUnits="userSpaceOnUse">
           <stop stop-color="#1c91bb" stop-opacity="0"/>
           <stop offset="1" stop-color="#1c91bb" stop-opacity=".75"/>
         </linearGradient>
       </defs>
-      <path d="M0 65L240 47V83Z" fill="url(#mc-nave-estela)"/>
-      <g class="mc-nave-platillo" transform="translate(240 65)">
+      <path class="mc-nave-cola" d="M-240 0L0 -18V18Z" fill="url(#mc-nave-estela)"/>
+      <g class="mc-nave-platillo">
         <path d="M-27 -5C-27 -43 27 -43 27 -5Z" fill="#d3eef8" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
         <path d="M-17 -14C-16 -21 -12 -25 -6 -27" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
         <path d="M-31 13C-24 29 24 29 31 13Z" fill="#747ed1" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
@@ -1391,32 +1392,51 @@
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Nave: cruza la pantalla en cada carga, cuando la página terminó de cargar
+    // Nave: en cada carga entra, flota un momento y sale disparada, cuando la página terminó de cargar
     const nave = document.querySelector('.mc-nave');
 
     function lanzarNave() {
       const naveSvg = nave.querySelector('.mc-nave-svg');
+      const cola = nave.querySelector('.mc-nave-cola');
+      const platillo = nave.querySelector('.mc-nave-platillo');
+      const tam = naveSvg.getBoundingClientRect().width;
       const ancho = window.innerWidth;
       const alto = window.innerHeight;
-      // Media diagonal del dibujo: lo deja fuera de la ventana con cualquier ángulo
-      const medidas = naveSvg.getBoundingClientRect();
-      const margen = Math.hypot(medidas.width, medidas.height) / 2;
-      const angulo = -Math.atan2(alto + margen * 2, ancho + margen * 2) * 180 / Math.PI;
 
-      // La estela sigue la diagonal; el platillo solo se inclina un poco, para no volar de canto
-      const giroPlatillo = angulo * 0.4 - angulo;
-      nave.querySelector('.mc-nave-platillo').setAttribute('transform', `translate(240 65) rotate(${giroPlatillo})`);
+      // Posiciones del centro del platillo
+      const entrada = { x: -tam, y: alto + tam };
+      const parada = { x: ancho * 0.78, y: alto * 0.17 };
+      const salida = { x: -tam * 1.5, y: alto * 0.02 };
+      const angulo = (a, b) => Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      const distancia = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+      const anguloEntrada = angulo(entrada, parada);
+      // Sale 2,5 veces más rápido de lo que entró, sin importar el tamaño de la pantalla
+      const duracionEntrada = 0.9;
+      const duracionSalida = duracionEntrada * distancia(parada, salida) / distancia(entrada, parada) / 2.5;
 
       // Ubicarla antes de mostrarla: con fromTo se veía un cuadro en la esquina superior izquierda
-      gsap.set(naveSvg, { xPercent: -50, yPercent: -50, x: -margen, y: alto + margen, rotation: angulo });
+      gsap.set(naveSvg, { xPercent: -50, yPercent: -50, ...entrada });
+      gsap.set(cola, { svgOrigin: '0 0', rotation: anguloEntrada });
+      // Se inclina solo una parte del ángulo, para no volar de canto
+      gsap.set(platillo, { svgOrigin: '0 0', rotation: anguloEntrada * 0.4 });
       nave.style.visibility = 'visible';
-      gsap.to(naveSvg, {
-        x: ancho + margen,
-        y: -margen,
-        duration: 0.9,
-        ease: 'none',
-        onComplete: () => nave.remove()
-      });
+
+      // El ease de la cola es la velocidad del platillo: se acorta al frenar y se estira al acelerar
+      gsap.timeline({ onComplete: () => nave.remove() })
+        // Entra y frena
+        .to(naveSvg, { ...parada, duration: duracionEntrada, ease: 'power2.out' }, 0)
+        .to(cola, { scaleX: 0, duration: duracionEntrada, ease: 'power1.out' }, 0)
+        .to(platillo, { rotation: 0, duration: duracionEntrada, ease: 'power1.inOut' }, 0)
+        // Flota
+        .to(naveSvg, { y: '+=7', duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0.9)
+        .to(platillo, { rotation: 5, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0.9)
+        // Toma impulso
+        .to(naveSvg, { x: parada.x + tam * 0.12, duration: 0.12, ease: 'power1.out' }, 1.6)
+        .to(platillo, { rotation: -14, duration: 0.12, ease: 'power1.out' }, 1.6)
+        .set(cola, { rotation: angulo(parada, salida) }, 1.6)
+        // Sale disparada y se pierde
+        .to(naveSvg, { ...salida, scale: 0.35, duration: duracionSalida, ease: 'power2.in' }, 1.72)
+        .to(cola, { scaleX: 1.6, duration: duracionSalida, ease: 'power1.in' }, 1.72);
     }
 
     if (nave) {
