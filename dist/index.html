@@ -1304,25 +1304,30 @@
         d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
     </svg>
   </div>
-  <!-- Nave: apunta a la derecha; la estela ocupa el 60 % izquierdo del dibujo -->
+  <!-- Nave: platillo a la derecha (40 % del ancho) y estela a la izquierda -->
   <div class="mc-nave" aria-hidden="true">
-    <svg class="mc-nave-svg" viewBox="0 0 300 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg class="mc-nave-svg" viewBox="0 0 300 130" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="mc-nave-estela" x1="0" y1="40" x2="200" y2="40" gradientUnits="userSpaceOnUse">
+        <linearGradient id="mc-nave-estela" x1="0" y1="65" x2="240" y2="65" gradientUnits="userSpaceOnUse">
           <stop stop-color="#1c91bb" stop-opacity="0"/>
           <stop offset="1" stop-color="#1c91bb" stop-opacity=".75"/>
         </linearGradient>
       </defs>
-      <path d="M0 40L204 29V51Z" fill="url(#mc-nave-estela)"/>
-      <path d="M204 30C192 32 186 36 180 40C186 44 192 48 204 50Z" fill="#747ed1"/>
-      <path d="M204 35C197 36 194 38 191 40C194 42 197 44 204 45Z" fill="#fff"/>
-      <path d="M236 22L212 6C206 5 203 8 204 13L209 28Z" fill="#747ed1" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M236 58L212 74C206 75 203 72 204 67L209 52Z" fill="#747ed1" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M204 27C228 17 268 17 298 40C268 63 228 63 204 53Z" fill="#fff"/>
-      <path d="M270 25.5C280 29 289 33.5 298 40C289 46.5 280 51 270 54.5C273 45 273 35 270 25.5Z" fill="#1c91bb"/>
-      <path d="M204 27C228 17 268 17 298 40C268 63 228 63 204 53Z" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="248" cy="40" r="8.5" fill="#1c91bb" stroke="#343f52" stroke-width="3"/>
-      <path d="M212 40H228" stroke="#747ed1" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0 65L240 47V83Z" fill="url(#mc-nave-estela)"/>
+      <g class="mc-nave-platillo" transform="translate(240 65)">
+        <path d="M-27 -5C-27 -43 27 -43 27 -5Z" fill="#d3eef8" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-17 -14C-16 -21 -12 -25 -6 -27" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-31 13C-24 29 24 29 31 13Z" fill="#747ed1" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cy="4" rx="58" ry="15" fill="#1c91bb" stroke="#343f52" stroke-width="3"/>
+        <path d="M-38 -3C-20 -9 20 -9 38 -3" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#fff">
+          <circle cx="-41" cy="5" r="3.5"/>
+          <circle cx="-21" cy="9" r="3.5"/>
+          <circle cy="10.5" r="3.5"/>
+          <circle cx="21" cy="9" r="3.5"/>
+          <circle cx="41" cy="5" r="3.5"/>
+        </g>
+      </g>
     </svg>
   </div>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
@@ -1386,23 +1391,10 @@
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Nave: cruza la pantalla una vez por sesión, cuando la página terminó de cargar
+    // Nave: cruza la pantalla en cada carga, cuando la página terminó de cargar
     const nave = document.querySelector('.mc-nave');
-    const naveKey = 'mc-nave-vista';
-
-    function naveYaVista() {
-      try {
-        return sessionStorage.getItem(naveKey) === '1';
-      } catch (e) {
-        return false;
-      }
-    }
 
     function lanzarNave() {
-      try {
-        sessionStorage.setItem(naveKey, '1');
-      } catch (e) { /* sin sessionStorage pasa en cada carga */ }
-
       const naveSvg = nave.querySelector('.mc-nave-svg');
       const ancho = window.innerWidth;
       const alto = window.innerHeight;
@@ -1410,6 +1402,10 @@
       const medidas = naveSvg.getBoundingClientRect();
       const margen = Math.hypot(medidas.width, medidas.height) / 2;
       const angulo = -Math.atan2(alto + margen * 2, ancho + margen * 2) * 180 / Math.PI;
+
+      // La estela sigue la diagonal; el platillo solo se inclina un poco, para no volar de canto
+      const giroPlatillo = angulo * 0.4 - angulo;
+      nave.querySelector('.mc-nave-platillo').setAttribute('transform', `translate(240 65) rotate(${giroPlatillo})`);
 
       // Ubicarla antes de mostrarla: con fromTo se veía un cuadro en la esquina superior izquierda
       gsap.set(naveSvg, { xPercent: -50, yPercent: -50, x: -margen, y: alto + margen, rotation: angulo });
@@ -1424,7 +1420,7 @@
     }
 
     if (nave) {
-      if (prefersReducedMotion || !window.gsap || naveYaVista()) {
+      if (prefersReducedMotion || !window.gsap) {
         nave.remove();
       } else {
         window.addEventListener('load', function () {
