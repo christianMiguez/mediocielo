@@ -1,0 +1,121 @@
+# SPEC 01 — Nave espacial que cruza la home al cargar
+
+> **Estado:** Implementado
+> **Depende de:** ninguna
+> **Fecha:** 2026-12-28
+> **Objetivo:** Al terminar de cargar la home, una nave espacial cruza la pantalla en 0,9 segundos desde la esquina inferior izquierda hasta la superior derecha, una vez por sesión.
+
+## Alcance
+
+**Incluye:**
+
+- Un SVG propio de la nave, con llama y estela corta, insertado en `dist/index.html`.
+- Los estilos de la nave, en el bloque `<style>` que ya existe en `dist/index.html`.
+- La animación con GSAP, en el script en línea que ya existe en `dist/index.html`.
+- El control de "una vez por sesión" con `sessionStorage`.
+- Una versión más chica de la nave para celulares.
+- La omisión completa de la animación con `prefers-reduced-motion: reduce`.
+
+**Fuera de alcance (para futuras specs):**
+
+- La nave en otras páginas: blog, institutos, landing de Google Ads y 404.
+- Una pantalla de carga (loader) previa.
+- Sonido.
+- Interacción con la nave (clic, hover, seguimiento del cursor).
+- Una estela que quede dibujada en la pantalla después del paso.
+- Repetir la animación por scroll o por tiempo.
+
+## Modelo de datos
+
+Solo se guarda una marca en el navegador:
+
+```js
+// sessionStorage: dura mientras la pestaña siga abierta
+sessionStorage.setItem('mc-nave-vista', '1');
+```
+
+Elementos nuevos en `dist/index.html`:
+
+```html
+<div class="mc-nave" aria-hidden="true">
+  <svg class="mc-nave-svg"><!-- estela + llama + nave --></svg>
+</div>
+```
+
+Convenciones:
+
+- **`.mc-nave`** es una capa fija que ocupa toda la ventana. Lleva `overflow: hidden`, `pointer-events: none` y `z-index: 9999`. Empieza con `visibility: hidden`.
+- **`.mc-nave-svg`** es lo que se mueve. La nave se dibuja apuntando a la derecha, con la estela a su izquierda.
+- **Proporción:** la nave ocupa el 40 % derecho del SVG y la estela el 60 % restante.
+- **Colores:** `#1c91bb` como principal, `#747ed1` como secundario, `#343f52` para detalles oscuros y blanco. La estela va de `#1c91bb` a transparente.
+- **Id del degradado:** `mc-nave-estela`, para no chocar con `wa_float_gradient`.
+
+| Pantalla           | Ancho de la nave | Ancho total del SVG |
+| ------------------ | ---------------- | ------------------- |
+| Desde 576px        | 120px            | 300px               |
+| Hasta 575.98px     | 64px             | 160px               |
+
+## Plan de implementación
+
+1. **Agregar el SVG y los estilos.** Insertar `.mc-nave` en `dist/index.html`, antes de los `<script>` de GSAP, y sus reglas en el `<style>` existente, con el tamaño para celulares. Prueba manual: la home se ve igual que antes; al quitar `visibility: hidden` desde el inspector aparece la nave.
+2. **Animar el cruce.** En el script en línea, escuchar el evento `load` de `window` y mover `.mc-nave-svg` con GSAP durante 0,9 s a velocidad constante. Empieza y termina totalmente fuera de la ventana. El ángulo se calcula con el ancho y el alto de la ventana para que la punta siga la diagonal. Prueba manual: recargar la home y ver el cruce.
+3. **Limpiar al terminar.** Eliminar `.mc-nave` del DOM cuando la animación se completa. Prueba manual: después del cruce, `document.querySelector('.mc-nave')` devuelve `null`.
+4. **Agregar las condiciones de omisión.** Reutilizar la constante `prefersReducedMotion` del script, comprobar que `window.gsap` exista y leer `mc-nave-vista`. Si alguna condición impide animar, eliminar `.mc-nave` sin mostrarla. Guardar la marca cuando la animación empieza. Prueba manual: recargar y ver que la nave no se repite.
+5. **Cubrir los casos degradados.** Envolver el acceso a `sessionStorage` en `try/catch`. Si la pestaña está oculta al cargar, esperar a `visibilitychange` para empezar. Prueba manual: abrir la home en una pestaña de fondo, cambiar a ella y ver el cruce.
+
+## Criterios de aceptación
+
+- [x] En una pestaña nueva, la nave aparece después del evento `load` de `window`, nunca antes.
+- [x] La nave entra por la esquina inferior izquierda y sale por la superior derecha.
+- [x] El cruce dura 0,9 segundos.
+- [x] La punta de la nave apunta en la dirección del movimiento a 1440×900 y a 390×844.
+- [x] La nave mide 120px de ancho a 1440px de ventana y 64px a 390px.
+- [x] La nave lleva una estela degradada que desaparece junto con ella.
+- [x] La nave pasa por delante del menú, del título y del botón de WhatsApp.
+- [x] Durante el cruce se puede hacer clic en los enlaces y botones que quedan debajo.
+- [x] Durante el cruce no aparecen barras de scroll nuevas.
+- [x] Al terminar, `.mc-nave` ya no está en el DOM.
+- [x] Al recargar la home en la misma pestaña, la nave no vuelve a pasar.
+- [x] Al abrir la home en una pestaña nueva, la nave vuelve a pasar.
+- [x] Con `prefers-reduced-motion: reduce`, la nave no aparece.
+- [x] Con el CDN de GSAP bloqueado, la nave no aparece y el código de la nave no genera errores en la consola.
+- [x] Con `sessionStorage` bloqueado, la home carga sin errores en la consola causados por la nave.
+- [x] El único archivo del sitio que cambia es `dist/index.html`.
+
+## Decisiones
+
+- **Sí:** trayectoria de abajo a la izquierda hacia arriba a la derecha. El pedido original también decía "de derecha a izquierda"; se aclaró y quedó esta.
+- **No:** trayectorias de abajo a la derecha hacia arriba a la izquierda, o descendente. Descartadas en esa misma aclaración.
+- **Sí:** SVG propio con los colores de la marca. Es liviano y nítido en cualquier pantalla.
+- **No:** `dist/assets/img/icons/lineal/rocket.svg`. Tiene aspecto de ícono genérico del template.
+- **Sí:** solo en la home y una vez por sesión. Sorprende sin cansar a quien navega o recarga.
+- **No:** todo el sitio. Obligaría a tocar todas las páginas, incluida la landing de Google Ads.
+- **Sí:** por delante de todo el contenido, sin bloquear clics. Transmite mejor que algo pasó volando.
+- **Sí:** 0,9 segundos. Es rápido y todavía permite reconocer la nave.
+- **No:** 0,6 segundos (casi no se percibe) ni 1,4 segundos (deja de sentirse rápido).
+- **Sí:** estela corta dentro del mismo SVG. Refuerza la velocidad sin animar un elemento aparte.
+- **Sí:** también en celulares, con la nave más chica.
+- **Sí:** GSAP y código en `dist/index.html`. La librería ya se carga ahí y las demás animaciones de la home siguen ese patrón.
+- **No:** `src/input.css`. Obligaría a recompilar `dist/style.css` y a cambiar su `?v=` en todas las páginas.
+- **Sí:** empezar en el evento `load`, sin espera adicional. Es la lectura directa de "cuando todo haya cargado".
+- **Sí:** corte de celular en 575.98px. Es uno de los que ya usa `dist/index.html`.
+- **Sí:** respetar `prefers-reduced-motion`. Las animaciones actuales de la home ya lo hacen.
+
+## Riesgos
+
+| Riesgo | Mitigación |
+| ------ | ---------- |
+| Un recurso lento (por ejemplo, Google Tag Manager) demora el evento `load` y la nave aparece tarde. | Se acepta. La capa es fija, así que el cruce se ve bien aunque la persona ya haya hecho scroll. |
+| El CDN de GSAP no responde. | La nave no se muestra y se elimina del DOM. |
+| `sessionStorage` está bloqueado por el navegador. | `try/catch`: la nave pasa en cada carga, sin errores. |
+| La home carga en una pestaña de fondo y nadie ve el cruce. | La animación espera a que la pestaña sea visible. |
+
+## Qué **no** está en esta spec
+
+- La nave en otras páginas del sitio.
+- Pantalla de carga.
+- Sonido o interacción con la nave.
+- Estela persistente.
+- Repeticiones por scroll o por tiempo.
+
+Cada una de esas ideas, si llega, va en su propia spec.
