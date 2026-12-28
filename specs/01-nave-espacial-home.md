@@ -3,7 +3,7 @@
 > **Estado:** Implementado
 > **Depende de:** ninguna
 > **Fecha:** 2026-12-28
-> **Objetivo:** Al terminar de cargar la home, una nave espacial cruza la pantalla en 0,9 segundos desde la esquina inferior izquierda hasta la superior derecha, en cada carga.
+> **Objetivo:** Al terminar de cargar la home, un platillo volador entra desde abajo a la izquierda, flota un momento arriba a la derecha y sale disparado hacia la esquina superior izquierda, en cada carga.
 
 ## Alcance
 
@@ -39,21 +39,30 @@ Elementos nuevos en `dist/index.html`:
 Convenciones:
 
 - **`.mc-nave`** es una capa fija que ocupa toda la ventana. Lleva `overflow: hidden`, `pointer-events: none` y `z-index: 9999`. Empieza con `visibility: hidden`.
-- **`.mc-nave-svg`** es lo que se mueve. La nave se dibuja a la derecha, con la estela a su izquierda.
-- **`.mc-nave-platillo`** es el platillo dentro del SVG. Se inclina un 40 % del ángulo de la diagonal.
-- **Proporción:** la nave ocupa el 40 % derecho del SVG y la estela el 60 % restante.
+- **`.mc-nave-svg`** es lo que se mueve. Mide lo mismo que el platillo, y su centro es el punto `0,0`.
+- **`.mc-nave-platillo`** es el platillo dentro del SVG. Al entrar se inclina un 40 % del ángulo de la trayectoria.
+- **`.mc-nave-cola`** es la estela. Sale del centro del platillo, desborda el SVG y gira según la dirección. Su largo sigue a la velocidad: cero mientras flota.
 - **Colores:** `#1c91bb` como principal, `#747ed1` como secundario, `#343f52` para detalles oscuros y blanco. La estela va de `#1c91bb` a transparente.
 - **Id del degradado:** `mc-nave-estela`, para no chocar con `wa_float_gradient`.
 
-| Pantalla           | Ancho de la nave | Ancho total del SVG |
-| ------------------ | ---------------- | ------------------- |
-| Desde 576px        | 120px            | 300px               |
-| Hasta 575.98px     | 64px             | 160px               |
+| Pantalla       | Ancho de la nave | Largo de la estela al entrar |
+| -------------- | ---------------- | ---------------------------- |
+| Desde 576px    | 120px            | 240px                        |
+| Hasta 575.98px | 64px             | 128px                        |
+
+Fases de la animación:
+
+| Fase        | Duración                                       | Qué pasa                                                                                       |
+| ----------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Entrada     | 0,9 s                                          | Entra desde abajo a la izquierda y frena en el punto 78 % del ancho, 17 % del alto.             |
+| Flotación   | 0,7 s                                          | Se balancea 7px y 5 grados, sin estela.                                                        |
+| Impulso     | 0,12 s                                         | Retrocede un poco y se inclina hacia la salida.                                                |
+| Salida      | Según la distancia (≈0,3 s; ≈0,18 s en celular) | Acelera hacia la esquina superior izquierda y se achica al 35 %. Va 2,5 veces más rápido que la entrada. |
 
 ## Plan de implementación
 
 1. **Agregar el SVG y los estilos.** Insertar `.mc-nave` en `dist/index.html`, antes de los `<script>` de GSAP, y sus reglas en el `<style>` existente, con el tamaño para celulares. Prueba manual: la home se ve igual que antes; al quitar `visibility: hidden` desde el inspector aparece la nave.
-2. **Animar el cruce.** En el script en línea, escuchar el evento `load` de `window` y mover `.mc-nave-svg` con GSAP durante 0,9 s a velocidad constante. Empieza y termina totalmente fuera de la ventana. El ángulo se calcula con el ancho y el alto de la ventana para que la estela siga la diagonal. Prueba manual: recargar la home y ver el cruce.
+2. **Animar el cruce.** En el script en línea, escuchar el evento `load` de `window` y mover `.mc-nave-svg` con un timeline de GSAP que recorre las cuatro fases. Empieza y termina totalmente fuera de la ventana. Los ángulos se calculan con el ancho y el alto de la ventana para que la estela siga la trayectoria. Prueba manual: recargar la home y ver el cruce.
 3. **Limpiar al terminar.** Eliminar `.mc-nave` del DOM cuando la animación se completa. Prueba manual: después del cruce, `document.querySelector('.mc-nave')` devuelve `null`.
 4. **Agregar las condiciones de omisión.** Reutilizar la constante `prefersReducedMotion` del script, y comprobar que `window.gsap` exista. Si alguna condición impide animar, eliminar `.mc-nave` sin mostrarla. Prueba manual: activar "reducir movimiento", recargar y ver que la nave no aparece.
 5. **Cubrir los casos degradados.** Si la pestaña está oculta al cargar, esperar a `visibilitychange` para empezar. Prueba manual: abrir la home en una pestaña de fondo, cambiar a ella y ver el cruce.
@@ -61,9 +70,11 @@ Convenciones:
 ## Criterios de aceptación
 
 - [x] En una pestaña nueva, la nave aparece después del evento `load` de `window`, nunca antes.
-- [x] La nave entra por la esquina inferior izquierda y sale por la superior derecha.
-- [x] El cruce dura 0,9 segundos.
-- [x] La estela sigue la dirección del movimiento a 1440×900 y a 390×844, y el platillo se inclina un 40 % de ese ángulo.
+- [x] La nave entra por la esquina inferior izquierda, se detiene arriba a la derecha y sale por la esquina superior izquierda.
+- [x] Mientras flota, la nave está completa dentro de la ventana y no tiene estela.
+- [x] La velocidad media de salida es 2,5 veces la de entrada, a 1440×900 y a 390×844.
+- [x] La animación completa dura unos 2 segundos.
+- [x] La estela sigue la dirección del movimiento a 1440×900 y a 390×844, tanto al entrar como al salir.
 - [x] La nave mide 120px de ancho a 1440px de ventana y 64px a 390px.
 - [x] La nave lleva una estela degradada que desaparece junto con ella.
 - [x] La nave pasa por delante del menú, del título y del botón de WhatsApp.
@@ -78,7 +89,9 @@ Convenciones:
 
 ## Decisiones
 
-- **Sí:** trayectoria de abajo a la izquierda hacia arriba a la derecha. El pedido original también decía "de derecha a izquierda"; se aclaró y quedó esta.
+- **Sí:** entrar, detenerse y salir disparado hacia otra esquina, como un ovni. Reemplaza al cruce directo de 0,9 segundos, por pedido posterior.
+- **Sí:** duración de salida según la distancia. Con una duración fija, en celulares la salida no se sentía más rápida que la entrada.
+- **Sí:** entrada de abajo a la izquierda hacia arriba a la derecha. El pedido original también decía "de derecha a izquierda"; se aclaró y quedó esta.
 - **No:** trayectorias de abajo a la derecha hacia arriba a la izquierda, o descendente. Descartadas en esa misma aclaración.
 - **Sí:** SVG propio con los colores de la marca. Es liviano y nítido en cualquier pantalla.
 - **Sí:** platillo volador. Reemplaza al cohete de la primera versión, por pedido posterior a la implementación.
@@ -88,8 +101,8 @@ Convenciones:
 - **No:** una vez por sesión con `sessionStorage`. Era la primera versión; se descartó para que la nave se vea siempre.
 - **No:** todo el sitio. Obligaría a tocar todas las páginas, incluida la landing de Google Ads.
 - **Sí:** por delante de todo el contenido, sin bloquear clics. Transmite mejor que algo pasó volando.
-- **Sí:** 0,9 segundos. Es rápido y todavía permite reconocer la nave.
-- **No:** 0,6 segundos (casi no se percibe) ni 1,4 segundos (deja de sentirse rápido).
+- **Sí:** 0,9 segundos de entrada. Es rápido y todavía permite reconocer la nave.
+- **No:** 0,6 segundos (casi no se percibe) ni 1,4 segundos (deja de sentirse rápido) para la entrada.
 - **Sí:** estela corta dentro del mismo SVG. Refuerza la velocidad sin animar un elemento aparte.
 - **Sí:** también en celulares, con la nave más chica.
 - **Sí:** GSAP y código en `dist/index.html`. La librería ya se carga ahí y las demás animaciones de la home siguen ese patrón.
