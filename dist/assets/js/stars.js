@@ -24,7 +24,11 @@
   var CONSTELLATION_SCALE_MOBILE = 0.7;   // ventanas de hasta 575.98px de ancho
   var CONSTELLATION_MARGIN = 12;          // px CSS de zona despejada alrededor
   var CONSTELLATION_EDGE = 16;            // px CSS mínimos al borde de la ventana
-  var LINE_ALPHA = 0.15;                  // opacidad final de las líneas
+  var LINE_ALPHA = 0.2;                   // opacidad final de las líneas
+  var CONSTELLATION_STAR_SCALE = 1.2;     // agranda las estrellas de las constelaciones
+  var CONSTELLATION_TWINKLE_MIN = 0.88;   // opacidad mínima del titileo, sobre su base
+  var HALO_RADIUS = 4;                    // radio del halo, en radios de la estrella
+  var HALO_ALPHA = 0.18;                  // opacidad del centro del halo
   var LINE_WIDTH = 0.8;                   // px CSS
   var LINE_FADE = 1500;                   // ms del fundido de las líneas
   var GLOW_ALPHA = 0.12;                  // opacidad máxima del resplandor de Andrómeda
@@ -136,8 +140,8 @@
         points.push({
           x: x + c.stars[j].x * scale,
           y: y + c.stars[j].y * scale,
-          r: c.stars[j].r * scale,
-          alpha: random(0.9, 1),
+          r: c.stars[j].r * scale * CONSTELLATION_STAR_SCALE,
+          alpha: random(0.95, 1),
           period: random(2000, 5000),
           phase: Math.random() * Math.PI * 2
         });
@@ -246,6 +250,25 @@
     target.stroke();
   }
 
+  // Halo quieto alrededor de cada estrella de constelación, en la capa estática
+  function drawHalos(target) {
+    target.globalAlpha = 1;
+    for (var i = 0; i < placed.length; i++) {
+      var list = placed[i].stars;
+      for (var j = 0; j < list.length; j++) {
+        var s = list[j];
+        var radius = s.r * HALO_RADIUS;
+        var gradient = target.createRadialGradient(s.x, s.y, 0, s.x, s.y, radius);
+        gradient.addColorStop(0, 'rgba(230, 232, 247, ' + HALO_ALPHA + ')');
+        gradient.addColorStop(1, 'rgba(230, 232, 247, 0)');
+        target.fillStyle = gradient;
+        target.beginPath();
+        target.arc(s.x, s.y, radius, 0, Math.PI * 2);
+        target.fill();
+      }
+    }
+  }
+
   function drawConstellationStars(target, now) {
     target.fillStyle = '#e6e8f7';
     for (var i = 0; i < placed.length; i++) {
@@ -256,7 +279,7 @@
           drawStar(target, s, s.alpha);
         } else {
           var wave = 0.5 + 0.5 * Math.sin((now / s.period) * Math.PI * 2 + s.phase);
-          drawStar(target, s, s.alpha * (0.7 + 0.3 * wave));
+          drawStar(target, s, s.alpha * (CONSTELLATION_TWINKLE_MIN + (1 - CONSTELLATION_TWINKLE_MIN) * wave));
         }
       }
     }
@@ -276,6 +299,7 @@
     for (var j = 0; j < placed.length; j++) {
       if (placed[j].glow) drawGlow(layer, placed[j].glow);
     }
+    drawHalos(layer);
     // Con movimiento reducido, estrellas y líneas de las constelaciones quedan quietas aquí
     if (includeTwinklers) {
       drawConstellationStars(layer, null);

@@ -145,6 +145,7 @@ Convenciones:
 - **Estrellas fugaces más seguidas:** por pedido durante la implementación, el intervalo entre fugaces pasa de 12–25 s a 8–15 s (`SHOOTING_MIN = 8000`, `SHOOTING_MAX = 15000`). Esto cambia el criterio de la SPEC 02 y queda fuera del alcance original de esta spec.
 - **Separación de las líneas:** las líneas no tocan las estrellas, sino que dejan 3 px (`LINE_GAP`, escalado) más el radio de cada estrella. Así la forma se lee más limpia.
 - **Opacidad del contexto:** las líneas dejaban su opacidad en el contexto del canvas y apagaban la capa estática en el cuadro siguiente. Cada cuadro ahora vuelve `globalAlpha` a 1 antes de pintar la capa estática.
+- **Constelaciones más resaltantes:** por pedido posterior, las estrellas de las constelaciones son un 20 % más grandes (`CONSTELLATION_STAR_SCALE = 1.2`), con opacidad base de 0,95 a 1 y un halo quieto de 4 radios (`HALO_ALPHA = 0.18`). Titilan menos, entre 0,88 y 1 (`CONSTELLATION_TWINKLE_MIN`), y las líneas suben a 0,2. Reemplaza los valores de 0,7 y 0,15 de los criterios.
 - **Celular apaisado (844×390):** las Pléyades quedan detrás del logo del menú. Se acepta, como prevé la tabla de riesgos; las otras tres se ven completas.
 
 ## Riesgos
