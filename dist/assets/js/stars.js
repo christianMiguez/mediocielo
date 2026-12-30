@@ -3,6 +3,8 @@
  * Dibuja estrellas fijas en <canvas class="mc-cielo">, hace titilar una parte
  * y cada tanto lanza una estrella fugaz, nunca mientras la nave (specs/01) esté en pantalla.
  * Suma cuatro constelaciones chicas en las esquinas (specs/03).
+ * Fugaces más seguidas, en tres tamaños, hacia los dos lados y a veces de a dos,
+ * y un Saturno que flota en el borde derecho (specs/04).
  */
 (function () {
   'use strict';
@@ -14,11 +16,37 @@
 
   var DENSITY = 1 / 4000;          // estrellas por px² de ventana (≈ 230 en 1280×720)
   var TWINKLE_RATIO = 0.15;
-  var SHOOTING_MIN = 8000;         // ms (specs/03: antes 12000)
-  var SHOOTING_MAX = 15000;        // ms (specs/03: antes 25000)
-  var SHOOTING_DURATION = 800;     // ms
-  var SHOOTING_MAX_ALPHA = 0.6;
   var MAX_DPR = 2;
+
+  // Estrellas fugaces (specs/04)
+  var SHOOTING_MIN = 3000;            // ms entre el final de una fugaz (o pareja) y la siguiente
+  var SHOOTING_MAX = 6000;
+  var SHOOTING_FIRST_MIN = 1000;      // ms tras la salida de la nave
+  var SHOOTING_FIRST_MAX = 2000;
+  var SHOOTING_NAVE_POLL = 500;       // ms entre comprobaciones mientras la nave está en el DOM
+  var SHOOTING_PAIR_CHANCE = 0.2;
+  var SHOOTING_PAIR_DELAY = [200, 600]; // ms entre la primera y la segunda de una pareja
+  var SHOOTING_MAX_ACTIVE = 2;
+  var SHOOTING_LEFT_CHANCE = 0.5;
+  var SHOOTING_TYPES = [
+    { id: 'chica',   weight: 0.6, length: [60, 100],  travel: [180, 280], duration: 600,  maxAlpha: 0.45, width: 1.0 },
+    { id: 'mediana', weight: 0.3, length: [110, 180], travel: [260, 420], duration: 800,  maxAlpha: 0.6,  width: 1.2 },
+    { id: 'grande',  weight: 0.1, length: [200, 280], travel: [420, 600], duration: 1100, maxAlpha: 0.85, width: 1.6 }
+  ];
+
+  // Saturno (specs/04). Coordenadas en px CSS a escala 1, relativas a su centro
+  var SATURN = {
+    cx: 0.94, cy: 0.54,               // proporción del ancho y alto del canvas
+    r: 14,                            // radio del planeta
+    ringRx: 35, ringRy: 10,           // semiejes del anillo (70 px de ancho total)
+    ringInner: 0.68,                  // radio interno del anillo, en proporción de ringRx
+    tilt: -20,                        // grados, inclinación del conjunto
+    bodyColors: ['#efdcb2', '#b8975f'], // degradado radial del planeta, de luz a sombra
+    ringColor: 'rgba(230, 214, 178, 0.55)',
+    alpha: 0.85                       // opacidad máxima del conjunto
+  };
+  var SATURN_FLOAT_AMPLITUDE = 3;     // px CSS hacia arriba y hacia abajo
+  var SATURN_FLOAT_PERIOD = 7000;     // ms por ciclo completo
 
   // Constelaciones (specs/03)
   var CONSTELLATION_SCALE_MOBILE = 0.7;   // ventanas de hasta 575.98px de ancho
@@ -97,9 +125,12 @@
   var stars = [];
   var twinklers = [];
   var staticLayer = null;          // estrellas que no titilan, dibujadas una sola vez
-  var shooting = null;
+  var shootings = [];              // fugaces activas, como máximo SHOOTING_MAX_ACTIVE
   var rafId = null;
   var shootingTimer = null;
+  var pairTimer = null;            // segunda fugaz de una pareja, todavía sin lanzar
+  var naveGone = false;            // la nave de specs/01 ya salió del DOM; se conserva al redimensionar
+  var saturn = null;               // Saturno ubicado en la ventana actual
   var resizeTimer = null;
   var placed = [];                 // constelaciones ubicadas en la ventana actual
   var linesStart = null;           // momento en que empezó el fundido; se conserva al redimensionar
@@ -174,6 +205,8 @@
       var b = placed[i].box;
       if (x >= b.left && x <= b.right && y >= b.top && y <= b.bottom) return true;
     }
+    var sb = saturn && saturn.box;   // Saturno también tiene zona despejada (specs/04)
+    if (sb && x >= sb.left && x <= sb.right && y >= sb.top && y <= sb.bottom) return true;
     return false;
   }
 
@@ -304,35 +337,121 @@
     if (includeTwinklers) {
       drawConstellationStars(layer, null);
       drawLines(layer, LINE_ALPHA);
+      drawSaturn(layer, null);     // quieto, sin flotación
     }
   }
 
-  function drawShooting(now) {
-    var progress = (now - shooting.start) / SHOOTING_DURATION;
-    if (progress >= 1) {
-      shooting = null;
-      scheduleShooting();
-      return;
-    }
-    var cos = Math.cos(shooting.angle);
-    var sin = Math.sin(shooting.angle);
-    var headX = shooting.x0 + cos * shooting.travel * progress;
-    var headY = shooting.y0 + sin * shooting.travel * progress;
-    var tailX = headX - cos * shooting.length;
-    var tailY = headY - sin * shooting.length;
-    var alpha = SHOOTING_MAX_ALPHA * Math.sin(Math.PI * progress);
+  // Dibuja una fugaz; devuelve false cuando ya terminó
+  function drawShooting(s, now) {
+    var progress = (now - s.start) / s.duration;
+    if (progress >= 1) return false;
+    if (progress < 0) return true;
+    var cos = Math.cos(s.angle);
+    var sin = Math.sin(s.angle);
+    var headX = s.x0 + cos * s.travel * progress;
+    var headY = s.y0 + sin * s.travel * progress;
+    var tailX = headX - cos * s.length;
+    var tailY = headY - sin * s.length;
+    var alpha = s.maxAlpha * Math.sin(Math.PI * progress);
 
     var gradient = ctx.createLinearGradient(tailX, tailY, headX, headY);
     gradient.addColorStop(0, 'rgba(230, 232, 247, 0)');
     gradient.addColorStop(1, 'rgba(230, 232, 247, ' + alpha.toFixed(3) + ')');
     ctx.globalAlpha = 1;
     ctx.strokeStyle = gradient;
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = s.width;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(tailX, tailY);
     ctx.lineTo(headX, headY);
     ctx.stroke();
+    return true;
+  }
+
+  function drawShootings(now) {
+    if (!shootings.length) return;
+    for (var i = shootings.length - 1; i >= 0; i--) {
+      if (!drawShooting(shootings[i], now)) shootings.splice(i, 1);
+    }
+    // El intervalo se cuenta desde que termina la última fugaz activa (en una pareja, la segunda)
+    if (!shootings.length && !pairTimer) scheduleShooting();
+  }
+
+  // Saturno pintado una vez en un canvas auxiliar; en cada cuadro solo se copia desplazado
+  function buildSaturnSprite(scale) {
+    var tilt = SATURN.tilt * Math.PI / 180;
+    var cos = Math.cos(tilt);
+    var sin = Math.sin(tilt);
+    // Medio ancho y medio alto del anillo inclinado (elipse rotada)
+    var ringHalfW = Math.sqrt(SATURN.ringRx * SATURN.ringRx * cos * cos + SATURN.ringRy * SATURN.ringRy * sin * sin);
+    var ringHalfH = Math.sqrt(SATURN.ringRx * SATURN.ringRx * sin * sin + SATURN.ringRy * SATURN.ringRy * cos * cos);
+    var halfW = (Math.max(ringHalfW, SATURN.r) + 2) * scale;   // 2 px de aire para el antialias
+    var halfH = (Math.max(ringHalfH, SATURN.r) + 2) * scale;
+
+    var sprite = document.createElement('canvas');
+    sprite.width = Math.ceil(halfW * 2 * dpr);
+    sprite.height = Math.ceil(halfH * 2 * dpr);
+    var g = sprite.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.translate(halfW, halfH);
+    g.scale(scale, scale);
+    g.rotate(tilt);
+    g.globalAlpha = SATURN.alpha;
+
+    var rx = SATURN.ringRx, ry = SATURN.ringRy, k = SATURN.ringInner;
+    // Medio anillo: mitad trasera (arriba, de π a 2π) o delantera (abajo, de 0 a π)
+    function halfRing(from, to) {
+      g.beginPath();
+      g.ellipse(0, 0, rx, ry, 0, from, to, false);
+      g.ellipse(0, 0, rx * k, ry * k, 0, to, from, true);
+      g.closePath();
+      g.fillStyle = SATURN.ringColor;
+      g.fill();
+    }
+
+    halfRing(Math.PI, Math.PI * 2);
+    var body = g.createRadialGradient(-SATURN.r * 0.4, -SATURN.r * 0.4, SATURN.r * 0.1, 0, 0, SATURN.r);
+    body.addColorStop(0, SATURN.bodyColors[0]);
+    body.addColorStop(1, SATURN.bodyColors[1]);
+    g.fillStyle = body;
+    g.beginPath();
+    g.arc(0, 0, SATURN.r, 0, Math.PI * 2);
+    g.fill();
+    halfRing(0, Math.PI);
+
+    return { canvas: sprite, halfW: halfW, halfH: halfH };
+  }
+
+  // Ubica Saturno con su escala, el corrimiento por borde y su zona despejada
+  function placeSaturn() {
+    var scale = width <= 575.98 ? CONSTELLATION_SCALE_MOBILE : 1;
+    var sprite = buildSaturnSprite(scale);
+    var halfW = sprite.halfW;
+    var halfH = sprite.halfH + SATURN_FLOAT_AMPLITUDE * scale;
+    var x = SATURN.cx * width;
+    var y = SATURN.cy * height;
+    x = Math.min(Math.max(x, CONSTELLATION_EDGE + halfW), width - CONSTELLATION_EDGE - halfW);
+    y = Math.min(Math.max(y, CONSTELLATION_EDGE + halfH), height - CONSTELLATION_EDGE - halfH);
+    saturn = {
+      x: x,
+      y: y,
+      scale: scale,
+      sprite: sprite,
+      box: {
+        left: x - halfW - CONSTELLATION_MARGIN,
+        right: x + halfW + CONSTELLATION_MARGIN,
+        top: y - halfH - CONSTELLATION_MARGIN,
+        bottom: y + halfH + CONSTELLATION_MARGIN
+      }
+    };
+  }
+
+  function drawSaturn(target, now) {
+    var offset = now === null ? 0
+      : SATURN_FLOAT_AMPLITUDE * saturn.scale * Math.sin((now / SATURN_FLOAT_PERIOD) * Math.PI * 2);
+    var s = saturn.sprite;
+    target.globalAlpha = 1;
+    target.drawImage(s.canvas, saturn.x - s.halfW, saturn.y - s.halfH + offset, s.halfW * 2, s.halfH * 2);
   }
 
   function frame(now) {
@@ -357,38 +476,90 @@
       drawLines(ctx, LINE_ALPHA * Math.min(1, (now - linesStart) / LINE_FADE));
     }
 
-    if (shooting) drawShooting(now);
+    drawSaturn(ctx, now);
+    drawShootings(now);
     rafId = window.requestAnimationFrame(frame);
   }
 
-  function launchShooting() {
-    shootingTimer = null;
-    // La nave de specs/01 sigue en el DOM mientras cruza o espera a cruzar: probar más tarde
-    if (reduceMotion.matches || document.hidden || document.querySelector('.mc-nave')) {
-      scheduleShooting();
-      return;
+  function pickShootingType() {
+    var roll = Math.random();
+    for (var i = 0; i < SHOOTING_TYPES.length; i++) {
+      roll -= SHOOTING_TYPES[i].weight;
+      if (roll < 0) return SHOOTING_TYPES[i];
     }
-    shooting = {
-      x0: random(0.05, 0.6) * width,
+    return SHOOTING_TYPES[SHOOTING_TYPES.length - 1];
+  }
+
+  // half: null, 'left' o 'right' (mitad de la ventana de donde tiene que salir)
+  function createShooting(half) {
+    var type = pickShootingType();
+    var toLeft = Math.random() < SHOOTING_LEFT_CHANCE;
+    var minX = toLeft ? 0.4 : 0.05;
+    var maxX = toLeft ? 0.95 : 0.6;
+    if (half === 'left') maxX = Math.min(maxX, 0.5);
+    if (half === 'right') minX = Math.max(minX, 0.5);
+    var angle = random(20, 35);                    // bajo la horizontal, hacia la derecha
+    if (toLeft) angle = 180 - angle;               // espejo: 145° a 160°, hacia la izquierda
+    return {
+      x0: random(minX, maxX) * width,
       y0: random(0, 1 / 3) * height,
-      angle: random(20, 35) * Math.PI / 180,   // bajo la horizontal, hacia la derecha
-      length: random(110, 180),
-      travel: random(260, 420),
+      angle: angle * Math.PI / 180,
+      length: random(type.length[0], type.length[1]),
+      travel: random(type.travel[0], type.travel[1]),
+      duration: type.duration,
+      maxAlpha: type.maxAlpha,
+      width: type.width,
       start: window.performance.now()
     };
   }
 
+  function launchShooting() {
+    shootingTimer = null;
+    if (reduceMotion.matches || document.hidden) {
+      scheduleShooting();
+      return;
+    }
+    var first = createShooting(null);
+    shootings.push(first);
+    if (Math.random() < SHOOTING_PAIR_CHANCE) {
+      var otherHalf = first.x0 < width / 2 ? 'right' : 'left';
+      pairTimer = window.setTimeout(function () {
+        pairTimer = null;
+        if (shootings.length < SHOOTING_MAX_ACTIVE && !document.hidden) shootings.push(createShooting(otherHalf));
+        // Si la primera ya terminó, el cuadro siguiente programa la próxima desde drawShootings
+      }, random(SHOOTING_PAIR_DELAY[0], SHOOTING_PAIR_DELAY[1]));
+    }
+  }
+
+  // La nave de specs/01 sigue en el DOM mientras cruza o espera a cruzar: comprobar cada tanto
+  function waitForNave() {
+    shootingTimer = null;
+    if (document.querySelector('.mc-nave')) {
+      shootingTimer = window.setTimeout(waitForNave, SHOOTING_NAVE_POLL);
+      return;
+    }
+    naveGone = true;
+    shootingTimer = window.setTimeout(launchShooting, random(SHOOTING_FIRST_MIN, SHOOTING_FIRST_MAX));
+  }
+
   function scheduleShooting() {
     if (shootingTimer) window.clearTimeout(shootingTimer);
+    shootingTimer = null;
+    if (!naveGone) {
+      waitForNave();
+      return;
+    }
     shootingTimer = window.setTimeout(launchShooting, random(SHOOTING_MIN, SHOOTING_MAX));
   }
 
   function stopAnimation() {
     if (rafId) window.cancelAnimationFrame(rafId);
     if (shootingTimer) window.clearTimeout(shootingTimer);
+    if (pairTimer) window.clearTimeout(pairTimer);
     rafId = null;
     shootingTimer = null;
-    shooting = null;
+    pairTimer = null;
+    shootings = [];
   }
 
   function start() {
@@ -399,6 +570,7 @@
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     placeConstellations();
+    placeSaturn();
     createStars();
 
     if (reduceMotion.matches) {
