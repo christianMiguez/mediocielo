@@ -1328,11 +1328,29 @@
           <stop stop-color="#1c91bb" stop-opacity="0"/>
           <stop offset="1" stop-color="#1c91bb" stop-opacity=".75"/>
         </linearGradient>
+        <clipPath id="mc-nave-cupula">
+          <path d="M-27 -5C-27 -43 27 -43 27 -5Z"/>
+        </clipPath>
       </defs>
       <path class="mc-nave-cola" d="M-240 0L0 -18V18Z" fill="url(#mc-nave-estela)"/>
       <g class="mc-nave-platillo">
-        <path d="M-27 -5C-27 -43 27 -43 27 -5Z" fill="#d3eef8" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M-17 -14C-16 -21 -12 -25 -6 -27" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <!-- Cúpula en capas: fondo, marciano (specs/05), velo del vidrio, contorno y reflejo -->
+        <path d="M-27 -5C-27 -43 27 -43 27 -5Z" fill="#d3eef8"/>
+        <g class="mc-nave-marciano" clip-path="url(#mc-nave-cupula)" stroke="#343f52" stroke-width="2">
+          <path d="M-4 -25L-8 -28M4 -25L8 -28" stroke-linecap="round"/>
+          <circle cx="-8" cy="-28" r="1.7" fill="#8fd16a"/>
+          <circle cx="8" cy="-28" r="1.7" fill="#8fd16a"/>
+          <ellipse cy="-18" rx="10" ry="8.5" fill="#8fd16a"/>
+          <g class="mc-nave-ojos" stroke="none">
+            <ellipse cx="-4.3" cy="-18.5" rx="3" ry="4.1" fill="#343f52" transform="rotate(-25 -4.3 -18.5)"/>
+            <ellipse cx="4.3" cy="-18.5" rx="3" ry="4.1" fill="#343f52" transform="rotate(25 4.3 -18.5)"/>
+            <circle cx="-5.2" cy="-20.2" r=".9" fill="#fff"/>
+            <circle cx="3.4" cy="-20.2" r=".9" fill="#fff"/>
+          </g>
+        </g>
+        <path d="M-27 -5C-27 -43 27 -43 27 -5Z" fill="#d3eef8" fill-opacity=".3"/>
+        <path d="M-27 -5C-27 -43 27 -43 27 -5Z" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-20 -11C-19.5 -17 -17 -21.5 -13.5 -24.5" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
         <path d="M-31 13C-24 29 24 29 31 13Z" fill="#747ed1" stroke="#343f52" stroke-width="3" stroke-linejoin="round"/>
         <ellipse cy="4" rx="58" ry="15" fill="#1c91bb" stroke="#343f52" stroke-width="3"/>
         <path d="M-38 -3C-20 -9 20 -9 38 -3" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
@@ -1414,6 +1432,7 @@
       const naveSvg = nave.querySelector('.mc-nave-svg');
       const cola = nave.querySelector('.mc-nave-cola');
       const platillo = nave.querySelector('.mc-nave-platillo');
+      const ojos = nave.querySelector('.mc-nave-ojos');
       const tam = naveSvg.getBoundingClientRect().width;
       const ancho = window.innerWidth;
       const alto = window.innerHeight;
@@ -1445,6 +1464,8 @@
         // Flota
         .to(naveSvg, { y: '+=7', duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0.9)
         .to(platillo, { rotation: 5, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0.9)
+        // El marciano parpadea una vez mientras flota (specs/05)
+        .to(ojos, { svgOrigin: '0 -18.5', scaleY: 0.1, duration: 0.075, ease: 'power1.in', yoyo: true, repeat: 1 }, 1.15)
         // Toma impulso
         .to(naveSvg, { x: parada.x + tam * 0.12, duration: 0.12, ease: 'power1.out' }, 1.6)
         .to(platillo, { rotation: -14, duration: 0.12, ease: 'power1.out' }, 1.6)
